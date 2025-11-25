@@ -16,8 +16,8 @@ public class StudioDAO {
         String sql = "SELECT * FROM studios";
         try {
             Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+            Statement st = conn.createStatement();
+            ResultSet rs = st.executeQuery(sql);
 
             while(rs.next()){
                 list.add(new Studio(
@@ -33,5 +33,22 @@ public class StudioDAO {
         }
 
         return list;
+    }
+
+    public boolean insert(Studio studio){
+        String sql = "INSERET INTO studios(name, price_per_hour, description, status) VALUES(?, ?, ?, ?)";
+        try{
+            Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setString(1, studio.getName());
+            ps.setDouble(2, studio.getPricePerHour());
+            ps.setString(3, studio.getDescription());
+            ps.setString(4, studio.getStatus());
+
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            e.printStackTrace();    
+        }
+        return false;
     }
 }
