@@ -36,7 +36,7 @@ public class StudioDAO {
     }
 
     public boolean insert(Studio studio){
-        String sql = "INSERET INTO studios(name, price_per_hour, description, status) VALUES(?, ?, ?, ?)";
+        String sql = "INSERT INTO studios(name, price_per_hour, description, status) VALUES(?, ?, ?, ?)";
         try{
             Connection conn = DatabaseConnection.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
