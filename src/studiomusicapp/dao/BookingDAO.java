@@ -5,6 +5,8 @@
 package studiomusicapp.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ArrayList;
 import studiomusicapp.model.Booking;
 /**
@@ -12,33 +14,13 @@ import studiomusicapp.model.Booking;
  * @author MyBook Hype AMD
  */
 public class BookingDAO {
-    public boolean insert(Booking booking){
-        String sql = "INSERT INTO bookings (user_id, studio_id, start_time, end_time, total_price, status) VALUES(?, ?, ?, ?, ?, ?)";
-        try {
-            Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setInt(1, booking.getUserId());
-            ps.setInt(2, booking.getStudioId());
-            ps.setTimestamp(3, booking.getStartTime());
-            ps.setTimestamp(4, booking.getEndTime());
-            ps.setDouble(5, booking.getTotalPrice());
-            ps.setString(6, booking.getStatus());
-            
-            return ps.executeUpdate() > 0;
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        } 
-        return false;
-    }
-
-    public ArrayList<Booking> getAll(){
+    public ArrayList<Booking> getAllBookings(){
         ArrayList<Booking> list = new ArrayList<>();
         String sql = "SELECT * FROM bookings";
         try {
             Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
-            var rs = ps.executeQuery();
+            Statement st = conn.createStatement();
+            ResultSet rs = st.executeQuery(sql);
 
             while(rs.next()){
                 list.add(new Booking(
@@ -52,8 +34,27 @@ public class BookingDAO {
                 ));
             }
         } catch (Exception e) {
-            e.printStackTrace();    
+            e.printStackTrace();
         }
         return list;
+    }
+
+    public boolean insert(Booking booking){
+        String sql = "INSERT INTO bookings(user_id, studio_id, start_time, end_time, total_price, status) VALUES(?, ?, ?, ?, ?, ?)";
+        try {
+            Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1, booking.getUserId());
+            ps.setInt(2, booking.getStudioId());
+            ps.setTimestamp(3, booking.getStartTime());
+            ps.setTimestamp(4, booking.getEndTime());
+            ps.setDouble(5, booking.getTotalPrice());
+            ps.setString(6, booking.getStatus());
+
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 }
