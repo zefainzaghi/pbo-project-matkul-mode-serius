@@ -35,6 +35,28 @@ public class StudioDAO {
         return list;
     }
 
+    public Studio getById(int id){
+        String sql = "SELECT * FROM studios WHERE id = ?";
+        try {
+            Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if(rs.next()){
+                return new Studio(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getDouble("price_per_hour"),
+                    rs.getString("description"),
+                    rs.getString("status")
+                );
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     public boolean insert(Studio studio){
         String sql = "INSERT INTO studios(name, price_per_hour, description, status) VALUES(?, ?, ?, ?)";
         try{
@@ -51,4 +73,31 @@ public class StudioDAO {
         }
         return false;
     }
+
+    public ArrayList<Studio> getAvailableStudios(){
+        ArrayList<Studio> list = new ArrayList<>();
+        String sql = "SELECT * FROM studios WHERE status = 'available'";
+        try {
+            Connection conn = DatabaseConnection.getConnection();
+            Statement st = conn.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+
+            while(rs.next()){ 
+                list.add (new Studio(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getDouble("price_per_hour"),
+                    rs.getString("description"),
+                    rs.getString("status")
+                ));
+                
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
 }
+
+
