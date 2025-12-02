@@ -39,6 +39,57 @@ public class BookingDAO {
         return list;
     }
 
+    public ArrayList<Booking> getBookingsByUserId(int userId){
+        ArrayList<Booking> list = new ArrayList<>();
+        String sql = "SELECT * FROM bookings WHERE user_id = ?";
+        try {
+            Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1, userId);
+            ResultSet rs = ps.executeQuery();
+
+            while(rs.next()){
+                list.add(new Booking(
+                    rs.getInt("id"),
+                    rs.getInt("user_id"),
+                    rs.getInt("studio_id"),
+                    rs.getTimestamp("start_time"),
+                    rs.getTimestamp("end_time"),
+                    rs.getDouble("total_price"),
+                    rs.getString("status")
+                ));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    public Booking getBookingById(int id){
+        String sql = "SELECT * FROM bookings WHERE id = ?";
+        try {
+            Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if(rs.next()){
+                return new Booking(
+                    rs.getInt("id"),
+                    rs.getInt("user_id"),
+                    rs.getInt("studio_id"),
+                    rs.getTimestamp("start_time"),
+                    rs.getTimestamp("end_time"),
+                    rs.getDouble("total_price"),
+                    rs.getString("status")
+                );
+            }
+        } catch (Exception e) {
+            e.printStackTrace();        
+        }
+        return null;
+    }
+    
+
     public boolean insert(Booking booking){
         String sql = "INSERT INTO bookings(user_id, studio_id, start_time, end_time, total_price, status) VALUES(?, ?, ?, ?, ?, ?)";
         try {
