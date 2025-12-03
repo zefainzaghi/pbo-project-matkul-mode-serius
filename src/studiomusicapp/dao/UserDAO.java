@@ -12,6 +12,7 @@ import studiomusicapp.model.User;
  * @author MyBook Hype AMD
  */
 public class UserDAO {
+    
     public User Login(String email, String password){
         String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
         try {

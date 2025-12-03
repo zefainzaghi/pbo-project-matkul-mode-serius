@@ -106,16 +106,25 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Manage Studio"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManageStudioActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnManageBooking">
           <Properties>
             <Property name="text" type="java.lang.String" value="Manage Booking"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManageBookingActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnManagePayment">
           <Properties>
             <Property name="text" type="java.lang.String" value="Manage Payment"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManagePaymentActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnLogout">
           <Properties>

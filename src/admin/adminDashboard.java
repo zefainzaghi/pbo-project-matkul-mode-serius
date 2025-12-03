@@ -3,7 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package admin;
-
+import gui.login;
+import admin.studioManagement;
+import admin.bookingManagement;
+import admin.paymentManagement;
+import studiomusicapp.util.SessionManager;
+import javax.swing.JOptionPane;
 /**
  *
  * @author ASUS
@@ -17,6 +22,8 @@ public class adminDashboard extends javax.swing.JFrame {
      */
     public adminDashboard() {
         initComponents();
+        setLocationRelativeTo(null);
+        setTitle("Admin Dashboard - Studio Music");
     }
 
     /**
@@ -44,10 +51,25 @@ public class adminDashboard extends javax.swing.JFrame {
         jLabel1.setText("ADMIN");
 
         btnManageStudio.setText("Manage Studio");
+        btnManageStudio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnManageStudioActionPerformed(evt);
+            }
+        });
 
         btnManageBooking.setText("Manage Booking");
+        btnManageBooking.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnManageBookingActionPerformed(evt);
+            }
+        });
 
         btnManagePayment.setText("Manage Payment");
+        btnManagePayment.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnManagePaymentActionPerformed(evt);
+            }
+        });
 
         btnLogout.setText("Logout");
         btnLogout.addActionListener(new java.awt.event.ActionListener() {
@@ -110,8 +132,32 @@ public class adminDashboard extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
-        // TODO add your handling code here:
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Apakah Anda yakin ingin logout?",
+                "Konfirmasi Logout",
+                JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            SessionManager.getInstance().logout();
+            new login().setVisible(true);
+            this.dispose();
+        }
     }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void btnManageStudioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageStudioActionPerformed
+        new studioManagement().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnManageStudioActionPerformed
+
+    private void btnManageBookingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageBookingActionPerformed
+        new bookingManagement().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnManageBookingActionPerformed
+
+    private void btnManagePaymentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManagePaymentActionPerformed
+        new paymentManagement().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnManagePaymentActionPerformed
 
     /**
      * @param args the command line arguments
