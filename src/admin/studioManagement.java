@@ -3,6 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package admin;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import java.util.ArrayList;
+import studiomusicapp.dao.StudioDAO;
+import studiomusicapp.model.Studio;
+
 
 /**
  *
@@ -11,12 +17,17 @@ package admin;
 public class studioManagement extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(studioManagement.class.getName());
+    private StudioDAO studioDAO;
+    private DefaultTableModel tableModel;
 
     /**
      * Creates new form studioManagement
      */
     public studioManagement() {
         initComponents();
+        studioDAO = new StudioDAO();
+        setLocationRelativeTo(null);
+        setTitle("Studio Management - Studio Music");
     }
 
     /**
@@ -31,7 +42,7 @@ public class studioManagement extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tableStudios = new javax.swing.JTable();
         btnAddStudio = new javax.swing.JButton();
         btnEditStudio = new javax.swing.JButton();
         btnDeleteStudio = new javax.swing.JButton();
@@ -44,7 +55,7 @@ public class studioManagement extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setText("STUDIO");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tableStudios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -55,7 +66,7 @@ public class studioManagement extends javax.swing.JFrame {
                 "Nama Studio", "Harga", "Deskripsi", "Status"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tableStudios);
 
         btnAddStudio.setText("Add Studio");
         btnAddStudio.addActionListener(new java.awt.event.ActionListener() {
@@ -65,8 +76,18 @@ public class studioManagement extends javax.swing.JFrame {
         });
 
         btnEditStudio.setText("Edit Studio");
+        btnEditStudio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEditStudioActionPerformed(evt);
+            }
+        });
 
         btnDeleteStudio.setText("Delete Studio");
+        btnDeleteStudio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteStudioActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -117,9 +138,44 @@ public class studioManagement extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void loadStudios(){
+        tableModel.setRowCount(0);
+
+        ArrayList<Studio> studios = studioDAO.getAll();
+        for(Studio studio : studios){
+            Object[] row = {
+                studio.getName(),
+                "Rp " + String.format("%,.2f", studio.getPricePerHour()),
+                studio.getDescription(),
+                studio.getStatus()
+            };
+            tableModel.addRow(row);
+        }
+
+    }
+
+   public void refreshTable(){
+       loadStudios();
+   }
     private void btnAddStudioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddStudioActionPerformed
-        // TODO add your handling code here:
+        addStudio addForm = new addStudio(this);
+        addForm.setVisible(true);
     }//GEN-LAST:event_btnAddStudioActionPerformed
+
+    private void btnEditStudioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditStudioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnEditStudioActionPerformed
+
+    private void btnDeleteStudioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteStudioActionPerformed
+        int selectedRow = tableStudios.getSelectedRow();
+        
+        if(selectedRow == -1){
+            JOptionPane.showMessageDialog(this, "Pilih studio yang akan diedit!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int studioID = (int) 
+    }//GEN-LAST:event_btnDeleteStudioActionPerformed
 
     /**
      * @param args the command line arguments
@@ -153,6 +209,6 @@ public class studioManagement extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tableStudios;
     // End of variables declaration//GEN-END:variables
 }
