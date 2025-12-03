@@ -21,7 +21,7 @@ public class SessionManager {
         return instance;
     }
 
-    public void setCuurentUser(User user){
+    public void setCurrentUser(User user){
         this.currentUser = user;
     }
 
