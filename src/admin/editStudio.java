@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package admin;
-
+import studiomusicapp.dao.StudioDAO;
+import studiomusicapp.model.Studio;
+import javax.swing.JOptionPane;
 /**
  *
  * @author ASUS
@@ -11,12 +13,22 @@ package admin;
 public class editStudio extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(editStudio.class.getName());
-
+    private StudioDAO studioDAO;
+    private studioManagement parentFrame;
+    private Studio currentStudio;
     /**
      * Creates new form editStudio
      */
-    public editStudio() {
+    public editStudio(studioManagement parent, Studio studio) {
         initComponents();
+        this.parentFrame = parent;
+        this.currentStudio = studio;
+        studioDAO = new StudioDAO();
+        setLocationRelativeTo(parent);
+        setTitle("Edit Studio - Studio Music");
+        
+        
+        loadStudioData();
     }
 
     /**
@@ -33,14 +45,14 @@ public class editStudio extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         labelNamaStudio2 = new javax.swing.JLabel();
-        fieldNamaStudio2 = new javax.swing.JTextField();
-        fieldHarga2 = new javax.swing.JTextField();
-        labelHarga2 = new javax.swing.JLabel();
+        fieldNamaStudio = new javax.swing.JTextField();
+        fieldHarga = new javax.swing.JTextField();
+        labelHarga = new javax.swing.JLabel();
         labelDeskripsi2 = new javax.swing.JLabel();
-        fieldDeskripsi2 = new javax.swing.JTextField();
+        fieldDeskripsi = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        labelStatus2 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        labelStatus = new javax.swing.JLabel();
+        comboBoxStatus = new javax.swing.JComboBox<>();
         btnCancel1 = new javax.swing.JButton();
         btnSave1 = new javax.swing.JButton();
 
@@ -58,19 +70,24 @@ public class editStudio extends javax.swing.JFrame {
 
         labelNamaStudio2.setText("Nama Studio:");
 
-        labelHarga2.setText("Harga :");
+        labelHarga.setText("Harga :");
 
         labelDeskripsi2.setText("Deskripsi :");
 
         jLabel6.setText("Per jam");
 
-        labelStatus2.setText("Status :");
+        labelStatus.setText("Status :");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Available", "Unavailable" }));
+        comboBoxStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Available", "Unavailable" }));
 
         btnCancel1.setText("Cancel");
 
         btnSave1.setText("Save");
+        btnSave1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSave1ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -84,29 +101,25 @@ public class editStudio extends javax.swing.JFrame {
                             .addGap(0, 0, Short.MAX_VALUE)
                             .addComponent(labelNamaStudio2)
                             .addGap(18, 18, 18)
-                            .addComponent(fieldNamaStudio2, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(fieldNamaStudio, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(28, 28, 28)
                             .addComponent(jLabel6))
                         .addGroup(jPanel1Layout.createSequentialGroup()
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                 .addComponent(labelDeskripsi2)
-                                .addComponent(labelHarga2)
-                                .addComponent(labelStatus2))
+                                .addComponent(labelHarga)
+                                .addComponent(labelStatus))
                             .addGap(34, 34, 34)
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                 .addGroup(jPanel1Layout.createSequentialGroup()
-                                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(comboBoxStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGap(0, 0, Short.MAX_VALUE))
-                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                        .addComponent(fieldHarga2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(fieldDeskripsi2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                .addComponent(fieldHarga, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(fieldDeskripsi, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGroup(jPanel1Layout.createSequentialGroup()
                             .addComponent(btnSave1)
                             .addGap(57, 57, 57)
-                            .addComponent(btnCancel1)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(btnCancel1)))
                     .addComponent(jLabel1))
                 .addContainerGap(100, Short.MAX_VALUE))
         );
@@ -118,20 +131,20 @@ public class editStudio extends javax.swing.JFrame {
                 .addGap(57, 57, 57)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(labelNamaStudio2)
-                    .addComponent(fieldNamaStudio2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(fieldNamaStudio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(31, 31, 31)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(fieldHarga2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(labelHarga2)
+                    .addComponent(fieldHarga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(labelHarga)
                     .addComponent(jLabel6))
                 .addGap(33, 33, 33)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(labelDeskripsi2)
-                    .addComponent(fieldDeskripsi2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(fieldDeskripsi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(labelStatus2)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(labelStatus)
+                    .addComponent(comboBoxStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSave1)
@@ -155,6 +168,61 @@ public class editStudio extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnSave1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSave1ActionPerformed
+        String name = fieldNamaStudio.getText().trim();
+        String priceStr = fieldHarga.getText().trim();
+        String description = fieldDeskripsi.getText().trim();
+        String status = (String) comboBoxStatus.getSelectedItem();
+
+        // Validation
+        if (name.isEmpty() || priceStr.isEmpty() || description.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Semua field harus diisi!", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // Validate price is number
+        double price;
+        try {
+            price = Double.parseDouble(priceStr);
+            if (price <= 0) {
+                JOptionPane.showMessageDialog(this, "Harga harus lebih dari 0!", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Harga harus berupa angka!", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // Update Studio object
+        currentStudio.setName(name);
+        currentStudio.setPricePerHour(price);
+        currentStudio.setDescription(description);
+        currentStudio.setStatus(status);
+
+        // Update to database
+        if (studioDAO.update(currentStudio)) {
+            JOptionPane.showMessageDialog(this, "Studio berhasil diupdate!");
+            parentFrame.refreshTable(); 
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(this, "Gagal mengupdate studio!", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnSave1ActionPerformed
+    
+    private void loadStudioData(){
+        fieldNamaStudio.setText(currentStudio.getName());
+        fieldHarga.setText(String.valueOf(currentStudio.getPricePerHour()));
+        fieldDeskripsi.setText(currentStudio.getDescription());
+        comboBoxStatus.setSelectedItem(currentStudio.getStatus());
+    }
+    
+    private void clearFields() {
+        fieldNamaStudio.setText("");
+        fieldHarga.setText("");
+        fieldDeskripsi.setText("");
+        comboBoxStatus.setSelectedIndex(0);
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -176,25 +244,23 @@ public class editStudio extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new editStudio().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancel1;
     private javax.swing.JButton btnSave1;
-    private javax.swing.JTextField fieldDeskripsi2;
-    private javax.swing.JTextField fieldHarga2;
-    private javax.swing.JTextField fieldNamaStudio2;
+    private javax.swing.JComboBox<String> comboBoxStatus;
+    private javax.swing.JTextField fieldDeskripsi;
+    private javax.swing.JTextField fieldHarga;
+    private javax.swing.JTextField fieldNamaStudio;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel labelDeskripsi2;
-    private javax.swing.JLabel labelHarga2;
+    private javax.swing.JLabel labelHarga;
     private javax.swing.JLabel labelNamaStudio2;
-    private javax.swing.JLabel labelStatus2;
+    private javax.swing.JLabel labelStatus;
     // End of variables declaration//GEN-END:variables
 }

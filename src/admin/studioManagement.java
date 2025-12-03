@@ -57,13 +57,13 @@ public class studioManagement extends javax.swing.JFrame {
 
         tableStudios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Nama Studio", "Harga", "Deskripsi", "Status"
+                "ID", "Nama Studio", "Harga", "Deskripsi", "Status"
             }
         ));
         jScrollPane1.setViewportView(tableStudios);
@@ -96,23 +96,23 @@ public class studioManagement extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(btnAddStudio)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 84, Short.MAX_VALUE)
                 .addComponent(btnEditStudio)
                 .addGap(41, 41, 41)
                 .addComponent(btnDeleteStudio)
                 .addContainerGap())
             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(114, 114, 114)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel1)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(134, 134, 134))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
+                .addGap(23, 23, 23)
                 .addComponent(jLabel1)
-                .addGap(34, 34, 34)
+                .addGap(31, 31, 31)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 189, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -126,7 +126,9 @@ public class studioManagement extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -163,7 +165,20 @@ public class studioManagement extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAddStudioActionPerformed
 
     private void btnEditStudioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditStudioActionPerformed
-        // TODO add your handling code here:
+        int selectedRow = tableStudios.getSelectedRow();
+        
+        if(selectedRow == -1){
+            JOptionPane.showMessageDialog(this, "Pilih studio yang ingin di-edit!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int studioId = (int) tableModel.getValueAt(selectedRow, 0);
+        Studio studio = studioDAO.getById(studioId);
+
+        if (studio != null) {
+            editStudio editForm = new editStudio(this, studio);
+            editForm.setVisible(true);
+        }
     }//GEN-LAST:event_btnEditStudioActionPerformed
 
     private void btnDeleteStudioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteStudioActionPerformed
@@ -174,7 +189,22 @@ public class studioManagement extends javax.swing.JFrame {
             return;
         }
         
-        int studioID = (int) 
+        int studioID = (int) tableModel.getValueAt(selectedRow, 0);
+        String studioName = (String) tableModel.getValueAt(selectedRow, 1);
+        
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Apakah Anda yakin ingin menghapus studio '" + studioName + "'?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            if (studioDAO.delete(studioID)) {
+                JOptionPane.showMessageDialog(this, "Studio berhasil dihapus!");
+                loadStudios();
+            } else {
+                JOptionPane.showMessageDialog(this, "Gagal menghapus studio!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }//GEN-LAST:event_btnDeleteStudioActionPerformed
 
     /**

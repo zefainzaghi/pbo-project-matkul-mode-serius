@@ -24,8 +24,7 @@ public class addStudio extends javax.swing.JFrame {
         this.studioDAO = new StudioDAO();
         setLocationRelativeTo(null);
         setTitle("Tambah Studio - Studio Music");
-
-
+        clearFields();
     }
 
     /**
@@ -235,15 +234,12 @@ public class addStudio extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
 
-
     private void clearFields() {
         fieldNamaStudio.setText("");
         fieldHarga.setText("");
         fieldDeskripsi.setText("");
         comboBoxStatus.setSelectedIndex(0);
     }
-    
-    
     
     /**
      * @param args the command line arguments

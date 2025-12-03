@@ -71,36 +71,30 @@
                               <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                               <Component id="labelNamaStudio2" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="fieldNamaStudio2" min="-2" pref="71" max="-2" attributes="0"/>
+                              <Component id="fieldNamaStudio" min="-2" pref="71" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
                               <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="1" attributes="0">
                               <Group type="103" groupAlignment="1" attributes="0">
                                   <Component id="labelDeskripsi2" min="-2" max="-2" attributes="0"/>
-                                  <Component id="labelHarga2" min="-2" max="-2" attributes="0"/>
-                                  <Component id="labelStatus2" alignment="1" min="-2" max="-2" attributes="0"/>
+                                  <Component id="labelHarga" min="-2" max="-2" attributes="0"/>
+                                  <Component id="labelStatus" alignment="1" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="1" attributes="0">
                                   <Group type="102" attributes="0">
-                                      <Component id="jComboBox1" min="-2" max="-2" attributes="0"/>
+                                      <Component id="comboBoxStatus" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                   </Group>
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Group type="103" groupAlignment="1" attributes="0">
-                                          <Component id="fieldHarga2" alignment="0" min="-2" pref="71" max="-2" attributes="0"/>
-                                          <Component id="fieldDeskripsi2" alignment="0" min="-2" pref="71" max="-2" attributes="0"/>
-                                      </Group>
-                                      <EmptySpace max="32767" attributes="0"/>
-                                  </Group>
+                                  <Component id="fieldHarga" alignment="0" min="-2" pref="71" max="-2" attributes="0"/>
+                                  <Component id="fieldDeskripsi" alignment="0" min="-2" pref="71" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                           <Group type="102" alignment="1" attributes="0">
                               <Component id="btnSave1" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="57" max="-2" attributes="0"/>
                               <Component id="btnCancel1" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
                           </Group>
                       </Group>
                       <Component id="jLabel1" alignment="0" min="-2" max="-2" attributes="0"/>
@@ -117,23 +111,23 @@
                   <EmptySpace min="-2" pref="57" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="labelNamaStudio2" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="fieldNamaStudio2" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="fieldNamaStudio" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="fieldHarga2" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="labelHarga2" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="fieldHarga" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="labelHarga" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jLabel6" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Component id="labelDeskripsi2" min="-2" max="-2" attributes="0"/>
-                      <Component id="fieldDeskripsi2" min="-2" max="-2" attributes="0"/>
+                      <Component id="fieldDeskripsi" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="labelStatus2" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="jComboBox1" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="labelStatus" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="comboBoxStatus" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace pref="31" max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
@@ -159,11 +153,11 @@
             <Property name="text" type="java.lang.String" value="Nama Studio:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="fieldNamaStudio2">
+        <Component class="javax.swing.JTextField" name="fieldNamaStudio">
         </Component>
-        <Component class="javax.swing.JTextField" name="fieldHarga2">
+        <Component class="javax.swing.JTextField" name="fieldHarga">
         </Component>
-        <Component class="javax.swing.JLabel" name="labelHarga2">
+        <Component class="javax.swing.JLabel" name="labelHarga">
           <Properties>
             <Property name="text" type="java.lang.String" value="Harga :"/>
           </Properties>
@@ -173,19 +167,19 @@
             <Property name="text" type="java.lang.String" value="Deskripsi :"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="fieldDeskripsi2">
+        <Component class="javax.swing.JTextField" name="fieldDeskripsi">
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel6">
           <Properties>
             <Property name="text" type="java.lang.String" value="Per jam"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="labelStatus2">
+        <Component class="javax.swing.JLabel" name="labelStatus">
           <Properties>
             <Property name="text" type="java.lang.String" value="Status :"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JComboBox" name="jComboBox1">
+        <Component class="javax.swing.JComboBox" name="comboBoxStatus">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="2">
@@ -207,6 +201,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Save"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSave1ActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>
