@@ -241,7 +241,8 @@ public class studioManagement extends javax.swing.JFrame {
     }//GEN-LAST:event_btnDeleteStudioActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        // TODO add your handling code here:
+        new adminDashboard().setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
 
     /**
