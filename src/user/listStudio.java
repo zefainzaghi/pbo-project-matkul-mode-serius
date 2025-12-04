@@ -3,7 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package user;
-
+import javax.swing.table.DefaultTableModel;
+import java.util.ArrayList;
+import studiomusicapp.dao.StudioDAO;
+import studiomusicapp.model.Studio;
 /**
  *
  * @author ASUS
@@ -11,12 +14,19 @@ package user;
 public class listStudio extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(listStudio.class.getName());
-
+    private StudioDAO studioDAO;
+    private DefaultTableModel tableModel;
     /**
      * Creates new form listStudio
      */
     public listStudio() {
         initComponents();
+        studioDAO = new StudioDAO();
+        setLocationRelativeTo(null);
+        setTitle("List Studio - Studio Music");
+
+        setupTable();
+        loadTableData();
     }
 
     /**
@@ -32,6 +42,7 @@ public class listStudio extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -49,10 +60,17 @@ public class listStudio extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Booking ID", "Studio", "Tanggal", "Status"
+                "Studio", "Harga/Jam", "Status", "Deskripsi"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
+
+        btnBack.setText("Back");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -66,7 +84,10 @@ public class listStudio extends javax.swing.JFrame {
                         .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel1)
-                        .addGap(118, 118, 118))))
+                        .addGap(118, 118, 118))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnBack)
+                        .addContainerGap())))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -75,7 +96,9 @@ public class listStudio extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addGap(57, 57, 57)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(142, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 104, Short.MAX_VALUE)
+                .addComponent(btnBack)
+                .addGap(15, 15, 15))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -92,6 +115,43 @@ public class listStudio extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        new userDashboard().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnBackActionPerformed
+    
+    private void setupTable() {
+        String[] columns = {"Nama Studio", "Harga/Jam", "Status", "Deskripsi"};
+        tableModel = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        jTable1.setModel(tableModel);
+
+        // Set column width
+        jTable1.getColumnModel().getColumn(0).setPreferredWidth(120);
+        jTable1.getColumnModel().getColumn(1).setPreferredWidth(100);
+        jTable1.getColumnModel().getColumn(2).setPreferredWidth(80);
+        jTable1.getColumnModel().getColumn(3).setPreferredWidth(200);
+    }
+    
+    private void loadTableData() {
+        tableModel.setRowCount(0);
+
+        ArrayList<Studio> studios = studioDAO.getAvailableStudios();
+        for (Studio studio : studios) {
+            Object[] row = {
+                studio.getName(),
+                "Rp " + String.format("%,.0f", studio.getPricePerHour()),
+                studio.getStatus(),
+                studio.getDescription()
+            };
+            tableModel.addRow(row);
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -114,10 +174,10 @@ public class listStudio extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new listStudio().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBack;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
