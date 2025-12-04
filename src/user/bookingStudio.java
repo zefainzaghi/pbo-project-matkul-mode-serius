@@ -3,7 +3,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package user;
-
+import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerDateModel;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import studiomusicapp.dao.BookingDAO;
+import studiomusicapp.model.Studio;
+import studiomusicapp.model.Booking;
+import studiomusicapp.util.SessionManager;
+import studiomusicapp.model.User;
+import java.sql.Timestamp;
 /**
  *
  * @author ASUS
@@ -11,14 +22,31 @@ package user;
 public class bookingStudio extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(bookingStudio.class.getName());
-
+    private BookingDAO bookingDAO;
+    private Studio selectedStudio;
+    private SimpleDateFormat dateFormat;
+    private static final int OPENING_HOUR = 8;
+    private static final int CLOSING_HOUR = 22;
     /**
      * Creates new form bookingStudio
      */
     public bookingStudio() {
-        initComponents();
+        this(null);   
     }
+    
+    public bookingStudio(Studio studio) {
+        this.selectedStudio = studio;
+        bookingDAO = new BookingDAO();
+        dateFormat = new SimpleDateFormat("yyyy-MM-dd");
 
+        initComponents();
+        setLocationRelativeTo(null);
+        setTitle("Booking Studio - Studio Music");
+
+        setupComponents();
+        loadUserAndStudioData();   
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -34,55 +62,57 @@ public class bookingStudio extends javax.swing.JFrame {
         labelJamSelesai = new javax.swing.JLabel();
         labelTotal = new javax.swing.JLabel();
         btnSubmit = new javax.swing.JButton();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        comboBoxStudio = new javax.swing.JComboBox<>();
         labelNama = new javax.swing.JLabel();
         fieldNama = new javax.swing.JTextField();
         fieldTotal = new javax.swing.JTextField();
-        jSpinner1 = new javax.swing.JSpinner();
-        jSpinner2 = new javax.swing.JSpinner();
+        spinnerJamMulai = new javax.swing.JSpinner();
+        spinnerJamSelesai = new javax.swing.JSpinner();
         jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        spinnerTanggal = new javax.swing.JSpinner();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel2.setBackground(new java.awt.Color(102, 51, 0));
         jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        labelPilih.setText("Pilih Studio :");
+        labelPilih.setText("Studio :");
 
-        labelJamMulai.setText("Waktu Mulai     :");
+        labelJamMulai.setText("Jam Mulai     :");
 
-        labelJamSelesai.setText("Waktu Selessai :");
+        labelJamSelesai.setText("Jam Selessai :");
 
         labelTotal.setText("Total Harga :");
 
         btnSubmit.setText("Submit");
-
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        btnSubmit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSubmitActionPerformed(evt);
+            }
+        });
 
         labelNama.setText("Nama :");
 
-        jSpinner1.setModel(new javax.swing.SpinnerDateModel());
-
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setText("Booking Studio");
+
+        jLabel2.setText("Tanggal :");
+
+        jButton1.setText("Back");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(fieldTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(9, 9, 9)
-                        .addComponent(btnSubmit)))
-                .addGap(179, 179, 179))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(labelTotal))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(60, 60, 60)
                         .addComponent(jLabel1))
@@ -90,22 +120,33 @@ public class bookingStudio extends javax.swing.JFrame {
                         .addGap(34, 34, 34)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jSpinner2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addComponent(labelJamMulai)
-                                .addComponent(labelJamSelesai))
-                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addGroup(jPanel2Layout.createSequentialGroup()
-                                    .addComponent(labelNama)
-                                    .addGap(80, 80, 80)
-                                    .addComponent(fieldNama, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(jPanel2Layout.createSequentialGroup()
-                                    .addComponent(labelPilih)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                .addComponent(labelJamSelesai)
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                    .addComponent(labelTotal)
+                                    .addGap(139, 139, 139)))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(jPanel2Layout.createSequentialGroup()
+                                        .addComponent(labelNama)
+                                        .addGap(80, 80, 80)
+                                        .addComponent(fieldNama, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(labelPilih)
+                                            .addComponent(jLabel2))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(spinnerTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(comboBoxStudio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(spinnerJamMulai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(spinnerJamSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(fieldTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                        .addComponent(btnSubmit)
+                                        .addGap(1, 1, 1)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jButton1)))))
                 .addContainerGap(92, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -120,23 +161,30 @@ public class bookingStudio extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(labelPilih)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(comboBoxStudio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(spinnerTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(labelJamMulai)
-                            .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jSpinner2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(labelJamSelesai))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 75, Short.MAX_VALUE)
+                            .addComponent(spinnerJamMulai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(34, 34, 34))
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(labelJamSelesai)
+                        .addComponent(spinnerJamSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(25, 25, 25)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(fieldTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(labelTotal))
-                .addGap(49, 49, 49)
-                .addComponent(btnSubmit)
-                .addGap(32, 32, 32))
+                .addGap(45, 45, 45)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSubmit)
+                    .addComponent(jButton1))
+                .addGap(36, 36, 36))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -153,6 +201,230 @@ public class bookingStudio extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        new listStudio().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
+        try {
+            User currentUser = SessionManager.getInstance().getCurrentUser();
+            if (currentUser == null) {
+                JOptionPane.showMessageDialog(this, "Session expired! Please login again.");
+                new gui.login().setVisible(true);
+                this.dispose();
+                return;
+            }
+
+            if (selectedStudio == null) {
+                JOptionPane.showMessageDialog(this, "Studio tidak valid!", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            Date bookingDate = (Date) spinnerTanggal.getValue();
+            Date startTime = (Date) spinnerJamMulai.getValue();
+            Date endTime = (Date) spinnerJamSelesai.getValue();
+
+            Calendar startCal = Calendar.getInstance();
+            startCal.setTime(bookingDate);
+            Calendar timeCal = Calendar.getInstance();
+            timeCal.setTime(startTime);
+            startCal.set(Calendar.HOUR_OF_DAY, timeCal.get(Calendar.HOUR_OF_DAY));
+            startCal.set(Calendar.MINUTE, timeCal.get(Calendar.MINUTE));
+            startCal.set(Calendar.SECOND, 0);
+
+            Calendar endCal = Calendar.getInstance();
+            endCal.setTime(bookingDate);
+            timeCal.setTime(endTime);
+            endCal.set(Calendar.HOUR_OF_DAY, timeCal.get(Calendar.HOUR_OF_DAY));
+            endCal.set(Calendar.MINUTE, timeCal.get(Calendar.MINUTE));
+            endCal.set(Calendar.SECOND, 0);
+
+            Timestamp startTimestamp = new Timestamp(startCal.getTimeInMillis());
+            Timestamp endTimestamp = new Timestamp(endCal.getTimeInMillis());
+
+            if (endTimestamp.before(startTimestamp) || endTimestamp.equals(startTimestamp)) {
+                JOptionPane.showMessageDialog(this, "Jam selesai harus lebih besar dari jam mulai!", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            int startHour = startCal.get(Calendar.HOUR_OF_DAY);
+            int endHour = endCal.get(Calendar.HOUR_OF_DAY);
+
+            if (startHour < OPENING_HOUR || startHour >= CLOSING_HOUR) {
+                JOptionPane.showMessageDialog(this,
+                        "Jam mulai harus antara " + OPENING_HOUR + ":00 - " + CLOSING_HOUR + ":00",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            if (endHour > CLOSING_HOUR || (endHour == CLOSING_HOUR && endCal.get(Calendar.MINUTE) > 0)) {
+                JOptionPane.showMessageDialog(this,
+                        "Jam selesai maksimal " + CLOSING_HOUR + ":00",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            if (!bookingDAO.isStudioAvailable(selectedStudio.getId(), startTimestamp, endTimestamp)) {
+                JOptionPane.showMessageDialog(this, "Studio sudah dibooking pada waktu tersebut!", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            long diffInMillis = endTimestamp.getTime() - startTimestamp.getTime();
+            double hours = diffInMillis / (1000.0 * 60 * 60);
+            double totalPrice = hours * selectedStudio.getPricePerHour();
+
+            // Create booking
+            Booking booking = new Booking();
+            booking.setUserId(currentUser.getId());
+            booking.setStudioId(selectedStudio.getId());
+            booking.setStartTime(startTimestamp);
+            booking.setEndTime(endTimestamp);
+            booking.setTotalPrice(totalPrice);
+            booking.setStatus("pending");
+
+            // Save booking
+            if (bookingDAO.insert(booking)) {
+                int bookingId = bookingDAO.getLastInsertedId();
+                JOptionPane.showMessageDialog(this,
+                        "Booking berhasil!\n"
+                        + "Booking ID: " + bookingId + "\n"
+                        + "Studio: " + selectedStudio.getName() + "\n"
+                        + "Total: Rp " + String.format("%,.0f", totalPrice) + "\n\n"
+                        + "Silakan lakukan pembayaran.");
+
+                // Open payment form
+                new paymentForm(bookingId, totalPrice).setVisible(true);
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(this, "Gagal melakukan booking!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnSubmitActionPerformed
+    
+    private void loadUserAndStudioData() {
+        User currentUser = SessionManager.getInstance().getCurrentUser();
+        if (currentUser != null) {
+            fieldNama.setText(currentUser.getName());
+            fieldNama.setEditable(false);
+        }
+
+        if (selectedStudio != null) {
+            comboBoxStudio.removeAllItems();
+            comboBoxStudio.addItem(selectedStudio.getName());
+            comboBoxStudio.setEnabled(false); // Disable karena sudah dipilih
+        } else {
+            JOptionPane.showMessageDialog(this, "Studio tidak valid!");
+            new listStudio().setVisible(true);
+            this.dispose();
+        }
+    }
+    
+    private void setupComponents() {
+        SpinnerDateModel dateModel = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
+        spinnerTanggal.setModel(dateModel);
+        JSpinner.DateEditor dateEditor = new JSpinner.DateEditor(spinnerTanggal, "yyyy-MM-dd");
+        spinnerTanggal.setEditor(dateEditor);
+
+        // Jam mulai default
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(Calendar.HOUR_OF_DAY, 9);
+        calendar.set(Calendar.MINUTE, 0);
+        SpinnerDateModel startModel = new SpinnerDateModel(calendar.getTime(), null, null, Calendar.HOUR_OF_DAY);
+        spinnerJamMulai.setModel(startModel);
+        spinnerJamMulai.setEditor(new JSpinner.DateEditor(spinnerJamMulai, "HH:mm"));
+
+        // Jam selesai default
+        calendar.set(Calendar.HOUR_OF_DAY, 10);
+        SpinnerDateModel endModel = new SpinnerDateModel(calendar.getTime(), null, null, Calendar.HOUR_OF_DAY);
+        spinnerJamSelesai.setModel(endModel);
+        spinnerJamSelesai.setEditor(new JSpinner.DateEditor(spinnerJamSelesai, "HH:mm"));
+
+        fieldTotal.setEditable(false);
+
+        calculateTotal();
+        
+        spinnerJamMulai.addChangeListener(e -> {
+            validateOperatingHours();
+            calculateTotal();
+        });
+
+        spinnerJamSelesai.addChangeListener(e -> {
+            validateOperatingHours();
+            calculateTotal();
+        });
+
+    }
+    
+    private void validateOperatingHours() {
+        try {
+            Date startTime = (Date) spinnerJamMulai.getValue();
+            Date endTime = (Date) spinnerJamSelesai.getValue();
+
+            Calendar startCal = Calendar.getInstance();
+            startCal.setTime(startTime);
+            int startHour = startCal.get(Calendar.HOUR_OF_DAY);
+
+            Calendar endCal = Calendar.getInstance();
+            endCal.setTime(endTime);
+            int endHour = endCal.get(Calendar.HOUR_OF_DAY);
+            int endMinute = endCal.get(Calendar.MINUTE);
+
+            // Validasi jam operasional
+            if (startHour < OPENING_HOUR) {
+                startCal.set(Calendar.HOUR_OF_DAY, OPENING_HOUR);
+                startCal.set(Calendar.MINUTE, 0);
+                spinnerJamMulai.setValue(startCal.getTime());
+                JOptionPane.showMessageDialog(this,
+                        "Studio buka mulai jam " + OPENING_HOUR + ":00",
+                        "Info",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+
+            if (endHour > CLOSING_HOUR || (endHour == CLOSING_HOUR && endMinute > 0)) {
+                endCal.set(Calendar.HOUR_OF_DAY, CLOSING_HOUR);
+                endCal.set(Calendar.MINUTE, 0);
+                spinnerJamSelesai.setValue(endCal.getTime());
+                JOptionPane.showMessageDialog(this,
+                        "Studio tutup jam " + CLOSING_HOUR + ":00",
+                        "Info",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
+    private void calculateTotal() {
+        try {
+            if (selectedStudio == null) {
+                return;
+            }
+
+            Date startTime = (Date) spinnerJamMulai.getValue();
+            Date endTime = (Date) spinnerJamSelesai.getValue();
+
+            // Calculate hours difference
+            long diffInMillis = endTime.getTime() - startTime.getTime();
+            double hours = diffInMillis / (1000.0 * 60 * 60);
+
+            if (hours <= 0) {
+                fieldTotal.setText("Invalid time");
+                return;
+            }
+
+            double total = hours * selectedStudio.getPricePerHour();
+            fieldTotal.setText("Rp " + String.format("%,.0f", total));
+
+        } catch (Exception e) {
+            fieldTotal.setText("Error");
+        }
+    }
     /**
      * @param args the command line arguments
      */
@@ -175,22 +447,24 @@ public class bookingStudio extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new bookingStudio().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSubmit;
+    private javax.swing.JComboBox<String> comboBoxStudio;
     private javax.swing.JTextField fieldNama;
     private javax.swing.JTextField fieldTotal;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JSpinner jSpinner1;
-    private javax.swing.JSpinner jSpinner2;
     private javax.swing.JLabel labelJamMulai;
     private javax.swing.JLabel labelJamSelesai;
     private javax.swing.JLabel labelNama;
     private javax.swing.JLabel labelPilih;
     private javax.swing.JLabel labelTotal;
+    private javax.swing.JSpinner spinnerJamMulai;
+    private javax.swing.JSpinner spinnerJamSelesai;
+    private javax.swing.JSpinner spinnerTanggal;
     // End of variables declaration//GEN-END:variables
 }

@@ -7,6 +7,7 @@ import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
 import studiomusicapp.dao.StudioDAO;
 import studiomusicapp.model.Studio;
+import javax.swing.JOptionPane;
 /**
  *
  * @author ASUS
@@ -16,6 +17,7 @@ public class listStudio extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(listStudio.class.getName());
     private StudioDAO studioDAO;
     private DefaultTableModel tableModel;
+    private ArrayList<Studio> studioList;
     /**
      * Creates new form listStudio
      */
@@ -43,6 +45,7 @@ public class listStudio extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         btnBack = new javax.swing.JButton();
+        btnBooking = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -72,6 +75,13 @@ public class listStudio extends javax.swing.JFrame {
             }
         });
 
+        btnBooking.setText("Booking");
+        btnBooking.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBookingActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -80,13 +90,15 @@ public class listStudio extends javax.swing.JFrame {
                 .addContainerGap(12, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap())
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel1)
                         .addGap(118, 118, 118))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnBack)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnBooking)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnBack))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap())))
         );
         jPanel1Layout.setVerticalGroup(
@@ -97,7 +109,9 @@ public class listStudio extends javax.swing.JFrame {
                 .addGap(57, 57, 57)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 104, Short.MAX_VALUE)
-                .addComponent(btnBack)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnBack)
+                    .addComponent(btnBooking))
                 .addGap(15, 15, 15))
         );
 
@@ -119,6 +133,22 @@ public class listStudio extends javax.swing.JFrame {
         new userDashboard().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnBookingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBookingActionPerformed
+        int selectedRow = jTable1.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Pilih studio yang ingin di-booking!",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Studio selectedStudio = studioList.get(selectedRow);
+
+        new bookingStudio(selectedStudio).setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnBookingActionPerformed
     
     private void setupTable() {
         String[] columns = {"Nama Studio", "Harga/Jam", "Status", "Deskripsi"};
@@ -130,7 +160,6 @@ public class listStudio extends javax.swing.JFrame {
         };
         jTable1.setModel(tableModel);
 
-        // Set column width
         jTable1.getColumnModel().getColumn(0).setPreferredWidth(120);
         jTable1.getColumnModel().getColumn(1).setPreferredWidth(100);
         jTable1.getColumnModel().getColumn(2).setPreferredWidth(80);
@@ -139,9 +168,8 @@ public class listStudio extends javax.swing.JFrame {
     
     private void loadTableData() {
         tableModel.setRowCount(0);
-
-        ArrayList<Studio> studios = studioDAO.getAvailableStudios();
-        for (Studio studio : studios) {
+        studioList = studioDAO.getAvailableStudios();
+        for (Studio studio : studioList) {
             Object[] row = {
                 studio.getName(),
                 "Rp " + String.format("%,.0f", studio.getPricePerHour()),
@@ -178,6 +206,7 @@ public class listStudio extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnBooking;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
