@@ -3,7 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package user;
-
+import javax.swing.JOptionPane;
+import studiomusicapp.dao.PaymentDAO;
+import studiomusicapp.dao.BookingDAO;
+import studiomusicapp.model.Payment;
+import java.sql.Timestamp;
 /**
  *
  * @author ASUS
@@ -11,14 +15,47 @@ package user;
 public class paymentForm extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(paymentForm.class.getName());
-
+    private PaymentDAO paymentDAO;
+    private BookingDAO bookingDAO;
+    private int bookingId;
+    private double totalAmount;
     /**
      * Creates new form paymentForm
      */
-    public paymentForm() {
+    public paymentForm(int bookingId, double totalAmount) {
         initComponents();
-    }
+        this.bookingId = bookingId;
+        this.totalAmount = totalAmount;
 
+        paymentDAO = new PaymentDAO();
+        bookingDAO = new BookingDAO();
+        
+        setLocationRelativeTo(null);
+        setTitle("Payment - Studio Music");
+        
+        setupPaymentForm();
+    }
+    
+    public paymentForm() {
+        this(0, 0.0);
+    }
+    
+    private void setupPaymentForm() {
+        // Setup payment methods
+        comboBoxMetode.removeAllItems();
+        comboBoxMetode.addItem("cash");
+        comboBoxMetode.addItem("transfer");
+        comboBoxMetode.addItem("qris");
+
+        // Set booking ID (read-only)
+        fieldBook.setText(String.valueOf(bookingId));
+        fieldBook.setEditable(false);
+
+        // Set total amount (read-only)
+        fieldTotalBiaya.setText("Rp " + String.format("%,.0f", totalAmount));
+        fieldTotalBiaya.setEditable(false);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -33,7 +70,7 @@ public class paymentForm extends javax.swing.JFrame {
         labelBook = new javax.swing.JLabel();
         fieldBook = new javax.swing.JTextField();
         labelMetodePmbyrn = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        comboBoxMetode = new javax.swing.JComboBox<>();
         labelTotalBiaya = new javax.swing.JLabel();
         fieldTotalBiaya = new javax.swing.JTextField();
         btnBayar = new javax.swing.JButton();
@@ -51,50 +88,49 @@ public class paymentForm extends javax.swing.JFrame {
 
         labelMetodePmbyrn.setText("Metode Pembayaran :");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        labelTotalBiaya.setText("Total Biaya");
+        labelTotalBiaya.setText("Total Biaya    : ");
 
         btnBayar.setText("Bayar");
+        btnBayar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBayarActionPerformed(evt);
+            }
+        });
 
         btnCancel.setText("Cancel");
+        btnCancel.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCancelActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(labelMetodePmbyrn)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(36, 36, 36)
-                        .addComponent(labelBook)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 118, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(61, 61, 61))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(fieldBook, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(73, 73, 73))))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addComponent(labelTotalBiaya)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(fieldTotalBiaya, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(51, 51, 51))
+                .addGap(123, 123, 123)
+                .addComponent(jLabel1)
+                .addContainerGap(124, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(73, 73, 73)
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(labelTotalBiaya)
+                            .addComponent(labelMetodePmbyrn)
+                            .addComponent(labelBook))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(fieldBook, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(comboBoxMetode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(fieldTotalBiaya, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(107, 107, 107)
                         .addComponent(btnBayar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnCancel))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(123, 123, 123)
-                        .addComponent(jLabel1)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(30, 30, 30)
+                        .addComponent(btnCancel)))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -108,19 +144,16 @@ public class paymentForm extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(labelMetodePmbyrn)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(25, 25, 25)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(labelTotalBiaya)
-                    .addComponent(fieldTotalBiaya, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(comboBoxMetode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnBayar)
-                        .addContainerGap(87, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnCancel))))
+                    .addComponent(labelTotalBiaya)
+                    .addComponent(fieldTotalBiaya, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnBayar)
+                    .addComponent(btnCancel))
+                .addGap(59, 59, 59))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -136,6 +169,87 @@ public class paymentForm extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Batalkan pembayaran?\nBooking Anda akan tetap tersimpan dengan status 'pending'.",
+                "Konfirmasi",
+                JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            new userDashboard().setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_btnCancelActionPerformed
+
+    private void btnBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBayarActionPerformed
+        try {
+            // Validation
+            if (bookingId <= 0) {
+                JOptionPane.showMessageDialog(this, "Booking ID tidak valid!", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            String paymentMethod = (String) comboBoxMetode.getSelectedItem();
+
+            // Confirmation
+            int confirm = JOptionPane.showConfirmDialog(this,
+                    "Konfirmasi pembayaran?\n"
+                    + "Booking ID: " + bookingId + "\n"
+                    + "Metode: " + paymentMethod.toUpperCase() + "\n"
+                    + "Total: Rp " + String.format("%,.0f", totalAmount),
+                    "Konfirmasi Pembayaran",
+                    JOptionPane.YES_NO_OPTION);
+
+            if (confirm != JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            // Create payment record
+            Payment payment = new Payment();
+            payment.setBookingId(bookingId);
+            payment.setPaymentMethod(paymentMethod);
+            payment.setAmount(totalAmount);
+            payment.setPaidAt(new Timestamp(System.currentTimeMillis()));
+            payment.setStatus("success");
+
+            // Save payment
+            if (paymentDAO.insert(payment)) {
+                // Update booking status to 'paid'
+                if (bookingDAO.updateStatus(bookingId, "paid")) {
+                    JOptionPane.showMessageDialog(this,
+                            "Pembayaran berhasil!\n"
+                            + "Booking ID: " + bookingId + "\n"
+                            + "Metode: " + paymentMethod.toUpperCase() + "\n"
+                            + "Total: Rp " + String.format("%,.0f", totalAmount) + "\n\n"
+                            + "Terima kasih!",
+                            "Pembayaran Berhasil",
+                            JOptionPane.INFORMATION_MESSAGE);
+
+                    // Redirect to user dashboard
+                    new userDashboard().setVisible(true);
+                    this.dispose();
+                } else {
+                    JOptionPane.showMessageDialog(this,
+                            "Pembayaran tersimpan tetapi gagal update status booking!",
+                            "Warning",
+                            JOptionPane.WARNING_MESSAGE);
+                }
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Gagal memproses pembayaran!",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this,
+                    "Error: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnBayarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -159,15 +273,14 @@ public class paymentForm extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new paymentForm().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBayar;
     private javax.swing.JButton btnCancel;
+    private javax.swing.JComboBox<String> comboBoxMetode;
     private javax.swing.JTextField fieldBook;
     private javax.swing.JTextField fieldTotalBiaya;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel labelBook;

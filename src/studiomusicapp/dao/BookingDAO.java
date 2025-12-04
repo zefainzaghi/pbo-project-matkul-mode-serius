@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
 import studiomusicapp.model.Booking;
+
 /**
  *
  * @author MyBook Hype AMD
@@ -103,6 +104,77 @@ public class BookingDAO {
             ps.setString(6, booking.getStatus());
 
             return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+    
+    public int getLastInsertedId(){
+        String sql = "SELECT LAST_INSERT_ID() as id";
+        try{
+            Connection conn = DatabaseConnection.getConnection();
+            Statement st = conn.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            
+            if(rs.next()){
+                return rs.getInt("id");
+            }
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+        return -1;
+    }
+    
+    public boolean updateStatus(int bookingId, String status) {
+        String sql = "UPDATE bookings SET status = ? WHERE id = ?";
+        try {
+            Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setString(1, status);
+            ps.setInt(2, bookingId);
+
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+    
+    public boolean delete(int id) {
+        String sql = "DELETE FROM bookings WHERE id = ?";
+        try {
+            Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1, id);
+
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+    
+    public boolean isStudioAvailable(int studioId, java.sql.Timestamp startTime, java.sql.Timestamp endTime) {
+        String sql = "SELECT COUNT(*) as count FROM bookings WHERE studio_id = ? "
+                + "AND status != 'cancelled' "
+                + "AND ((start_time <= ? AND end_time > ?) OR (start_time < ? AND end_time >= ?) "
+                + "OR (start_time >= ? AND end_time <= ?))";
+        try {
+            Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1, studioId);
+            ps.setTimestamp(2, startTime);
+            ps.setTimestamp(3, startTime);
+            ps.setTimestamp(4, endTime);
+            ps.setTimestamp(5, endTime);
+            ps.setTimestamp(6, startTime);
+            ps.setTimestamp(7, endTime);
+
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("count") == 0;
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
