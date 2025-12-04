@@ -4,9 +4,6 @@
  */
 package admin;
 import gui.login;
-import admin.studioManagement;
-import admin.bookingManagement;
-import admin.paymentManagement;
 import studiomusicapp.util.SessionManager;
 import javax.swing.JOptionPane;
 /**

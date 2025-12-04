@@ -28,6 +28,9 @@ public class studioManagement extends javax.swing.JFrame {
         studioDAO = new StudioDAO();
         setLocationRelativeTo(null);
         setTitle("Studio Management - Studio Music");
+        
+        setupTable();
+        loadStudios();
     }
 
     /**
@@ -46,6 +49,7 @@ public class studioManagement extends javax.swing.JFrame {
         btnAddStudio = new javax.swing.JButton();
         btnEditStudio = new javax.swing.JButton();
         btnDeleteStudio = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -89,37 +93,48 @@ public class studioManagement extends javax.swing.JFrame {
             }
         });
 
+        btnBack.setText("Back");
+        btnBack.setFocusPainted(false);
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane1)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(btnAddStudio)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 84, Short.MAX_VALUE)
+                .addGap(60, 60, 60)
                 .addComponent(btnEditStudio)
-                .addGap(41, 41, 41)
+                .addGap(60, 60, 60)
                 .addComponent(btnDeleteStudio)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
+                .addComponent(btnBack)
                 .addContainerGap())
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel1)
-                .addGap(134, 134, 134))
+                .addGap(192, 192, 192))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(23, 23, 23)
+                .addGap(22, 22, 22)
                 .addComponent(jLabel1)
-                .addGap(31, 31, 31)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 189, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnDeleteStudio)
                     .addComponent(btnEditStudio)
-                    .addComponent(btnAddStudio))
-                .addContainerGap())
+                    .addComponent(btnAddStudio)
+                    .addComponent(btnBack))
+                .addGap(33, 33, 33))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -139,13 +154,32 @@ public class studioManagement extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    
+    private void setupTable() {
+        String[] columns = {"ID", "Nama Studio", "Harga/Jam", "Deskripsi", "Status"};
+        tableModel = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false; // Table tidak bisa di-edit langsung
+            }
+        };
+        tableStudios.setModel(tableModel);
 
+        // Set column width
+        tableStudios.getColumnModel().getColumn(0).setPreferredWidth(30);  // ID
+        tableStudios.getColumnModel().getColumn(1).setPreferredWidth(100); // Nama
+        tableStudios.getColumnModel().getColumn(2).setPreferredWidth(80);  // Harga
+        tableStudios.getColumnModel().getColumn(3).setPreferredWidth(150); // Deskripsi
+        tableStudios.getColumnModel().getColumn(4).setPreferredWidth(80);  // Status
+    }
+    
     private void loadStudios(){
         tableModel.setRowCount(0);
 
         ArrayList<Studio> studios = studioDAO.getAll();
         for(Studio studio : studios){
             Object[] row = {
+                studio.getId(),
                 studio.getName(),
                 "Rp " + String.format("%,.2f", studio.getPricePerHour()),
                 studio.getDescription(),
@@ -153,7 +187,6 @@ public class studioManagement extends javax.swing.JFrame {
             };
             tableModel.addRow(row);
         }
-
     }
 
    public void refreshTable(){
@@ -207,33 +240,17 @@ public class studioManagement extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnDeleteStudioActionPerformed
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBackActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new studioManagement().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddStudio;
+    private javax.swing.JButton btnBack;
     private javax.swing.JButton btnDeleteStudio;
     private javax.swing.JButton btnEditStudio;
     private javax.swing.JLabel jLabel1;
