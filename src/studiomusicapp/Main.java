@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package studiomusicapp;
-
+import gui.login;
+import javax.swing.UIManager;
 /**
  *
  * @author MyBook Hype AMD
@@ -14,7 +15,9 @@ public class Main {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        System.out.print("Tes!");
+       java.awt.EventQueue.invokeLater(()-> {
+           new login().setVisible(true);
+       }); 
     }
     
 }
