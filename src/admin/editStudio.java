@@ -197,13 +197,13 @@ public class editStudio extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -212,7 +212,7 @@ public class editStudio extends javax.swing.JFrame {
     private void btnSave1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSave1ActionPerformed
         String name = fieldNamaStudio.getText().trim();
         String priceStr = fieldHarga.getText().trim();
-        String description = fieldDeskripsi.getText().trim();
+        String description = txtDeskripsi.getText().trim();
         String status = (String) comboBoxStatus.getSelectedItem();
 
         // Validation
@@ -269,14 +269,14 @@ public class editStudio extends javax.swing.JFrame {
     private void loadStudioData(){
         fieldNamaStudio.setText(currentStudio.getName());
         fieldHarga.setText(String.valueOf(currentStudio.getPricePerHour()));
-        fieldDeskripsi.setText(currentStudio.getDescription());
+        txtDeskripsi.setText(currentStudio.getDescription());
         comboBoxStatus.setSelectedItem(currentStudio.getStatus());
     }
     
     private void clearFields() {
         fieldNamaStudio.setText("");
         fieldHarga.setText("");
-        fieldDeskripsi.setText("");
+        txtDeskripsi.setText("");
         comboBoxStatus.setSelectedIndex(0);
     }
     
@@ -321,5 +321,6 @@ public class editStudio extends javax.swing.JFrame {
     private javax.swing.JLabel labelHarga;
     private javax.swing.JLabel labelNamaStudio2;
     private javax.swing.JLabel labelStatus;
+    private javax.swing.JTextArea txtDeskripsi;
     // End of variables declaration//GEN-END:variables
 }

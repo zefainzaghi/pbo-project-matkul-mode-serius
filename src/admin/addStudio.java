@@ -36,6 +36,10 @@ public class addStudio extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JTextArea();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTextArea2 = new javax.swing.JTextArea();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         labelNamaStudio = new javax.swing.JLabel();
@@ -103,10 +107,34 @@ public class addStudio extends javax.swing.JFrame {
             }
         });
 
+        txtDeskripsi.setColumns(20);
+        txtDeskripsi.setRows(5);
+        jScrollPane3.setViewportView(txtDeskripsi);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(btnBack))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                        .addGap(24, 91, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(labelNamaStudio)
+                            .addComponent(labelNamaHarga1)
+                            .addComponent(labelDeskripsi1))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(fieldHarga, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jLabel6))
+                            .addComponent(fieldNamaStudio, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(86, 86, 86)))
+                .addGap(14, 14, 14))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(29, 29, 29)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -192,7 +220,7 @@ public class addStudio extends javax.swing.JFrame {
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
         String name = fieldNamaStudio.getText().trim();
         String priceStr = fieldHarga.getText().trim();
-        String description = fieldDeskripsi.getText().trim();
+        String description = txtDeskripsi.getText().trim();
         String status = (String) comboBoxStatus.getSelectedItem();
 
         // Validation
@@ -243,7 +271,7 @@ public class addStudio extends javax.swing.JFrame {
     private void clearFields() {
         fieldNamaStudio.setText("");
         fieldHarga.setText("");
-        fieldDeskripsi.setText("");
+        txtDeskripsi.setText("");
         comboBoxStatus.setSelectedIndex(0);
     }
     
@@ -270,5 +298,6 @@ public class addStudio extends javax.swing.JFrame {
     private javax.swing.JLabel labelNamaHarga1;
     private javax.swing.JLabel labelNamaStudio;
     private javax.swing.JLabel labelStatus1;
+    private javax.swing.JTextArea txtDeskripsi;
     // End of variables declaration//GEN-END:variables
 }
