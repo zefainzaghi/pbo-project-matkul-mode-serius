@@ -46,10 +46,11 @@ public class addStudio extends javax.swing.JFrame {
         fieldHarga = new javax.swing.JTextField();
         comboBoxStatus = new javax.swing.JComboBox<>();
         btnSave = new javax.swing.JButton();
-        btnCancel = new javax.swing.JButton();
+        clearCancel = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        fieldDeskripsi = new javax.swing.JTextArea();
+        backCancel = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -81,19 +82,26 @@ public class addStudio extends javax.swing.JFrame {
             }
         });
 
-        btnCancel.setText("CANCEL");
-        btnCancel.addActionListener(new java.awt.event.ActionListener() {
+        clearCancel.setText("CLEAR");
+        clearCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCancelActionPerformed(evt);
+                clearCancelActionPerformed(evt);
             }
         });
 
         jLabel6.setForeground(new java.awt.Color(255, 255, 255));
         jLabel6.setText("Per jam");
 
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jScrollPane1.setViewportView(jTextArea1);
+        fieldDeskripsi.setColumns(20);
+        fieldDeskripsi.setRows(5);
+        jScrollPane1.setViewportView(fieldDeskripsi);
+
+        backCancel.setText("BACK");
+        backCancel.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                backCancelActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -118,10 +126,12 @@ public class addStudio extends javax.swing.JFrame {
                     .addComponent(comboBoxStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnCancel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnSave, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(40, 40, 40))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(clearCancel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnSave, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(backCancel))
+                .addGap(35, 35, 35))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap(140, Short.MAX_VALUE)
                 .addComponent(jLabel1)
@@ -143,11 +153,11 @@ public class addStudio extends javax.swing.JFrame {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(labelNamaHarga1)
                                 .addGap(48, 48, 48))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addComponent(btnSave)
-                                .addGap(18, 18, 18)))
+                            .addComponent(btnSave, javax.swing.GroupLayout.Alignment.TRAILING))
                         .addGap(9, 9, 9)
-                        .addComponent(btnCancel))
+                        .addComponent(clearCancel)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(backCancel))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(fieldHarga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -221,9 +231,14 @@ public class addStudio extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnSaveActionPerformed
 
-    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
+    private void clearCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearCancelActionPerformed
         clearFields();
-    }//GEN-LAST:event_btnCancelActionPerformed
+    }//GEN-LAST:event_clearCancelActionPerformed
+
+    private void backCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backCancelActionPerformed
+        new studioManagement().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_backCancelActionPerformed
 
     private void clearFields() {
         fieldNamaStudio.setText("");
@@ -240,16 +255,17 @@ public class addStudio extends javax.swing.JFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCancel;
+    private javax.swing.JButton backCancel;
     private javax.swing.JButton btnSave;
+    private javax.swing.JButton clearCancel;
     private javax.swing.JComboBox<String> comboBoxStatus;
+    private javax.swing.JTextArea fieldDeskripsi;
     private javax.swing.JTextField fieldHarga;
     private javax.swing.JTextField fieldNamaStudio;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel labelDeskripsi1;
     private javax.swing.JLabel labelNamaHarga1;
     private javax.swing.JLabel labelNamaStudio;

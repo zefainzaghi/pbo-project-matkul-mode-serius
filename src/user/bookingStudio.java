@@ -61,7 +61,7 @@ public class bookingStudio extends javax.swing.JFrame {
         labelJamMulai = new javax.swing.JLabel();
         labelJamSelesai = new javax.swing.JLabel();
         labelTotal = new javax.swing.JLabel();
-        btnSubmit = new javax.swing.JButton();
+        submitBtn = new javax.swing.JButton();
         labelNama = new javax.swing.JLabel();
         fieldNama = new javax.swing.JTextField();
         fieldTotal = new javax.swing.JTextField();
@@ -70,7 +70,7 @@ public class bookingStudio extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         spinnerTanggal = new javax.swing.JSpinner();
-        jButton1 = new javax.swing.JButton();
+        cancelBtn = new javax.swing.JButton();
         fieldStudio = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -90,10 +90,10 @@ public class bookingStudio extends javax.swing.JFrame {
         labelTotal.setForeground(new java.awt.Color(255, 255, 255));
         labelTotal.setText("Total Cost    :");
 
-        btnSubmit.setText("SUBMIT");
-        btnSubmit.addActionListener(new java.awt.event.ActionListener() {
+        submitBtn.setText("SUBMIT");
+        submitBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnSubmitActionPerformed(evt);
+                submitBtnActionPerformed(evt);
             }
         });
 
@@ -109,10 +109,10 @@ public class bookingStudio extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Date             :");
 
-        jButton1.setText("CANCEL");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        cancelBtn.setText("CANCEL");
+        cancelBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                cancelBtnActionPerformed(evt);
             }
         });
 
@@ -148,8 +148,8 @@ public class bookingStudio extends javax.swing.JFrame {
                             .addComponent(fieldTotal))))
                 .addGap(50, 50, 50)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnSubmit, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1))
+                    .addComponent(submitBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cancelBtn))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(75, Short.MAX_VALUE)
@@ -190,9 +190,9 @@ public class bookingStudio extends javax.swing.JFrame {
                         .addContainerGap(39, Short.MAX_VALUE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnSubmit)
+                        .addComponent(submitBtn)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton1)
+                        .addComponent(cancelBtn)
                         .addGap(121, 121, 121))))
         );
 
@@ -214,12 +214,12 @@ public class bookingStudio extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void cancelBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelBtnActionPerformed
         new listStudio().setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_cancelBtnActionPerformed
 
-    private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
+    private void submitBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitBtnActionPerformed
         try {
             User currentUser = SessionManager.getInstance().getCurrentUser();
             if (currentUser == null) {
@@ -317,7 +317,7 @@ public class bookingStudio extends javax.swing.JFrame {
             e.printStackTrace();
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
-    }//GEN-LAST:event_btnSubmitActionPerformed
+    }//GEN-LAST:event_submitBtnActionPerformed
     
     private void loadUserAndStudioData() {
         User currentUser = SessionManager.getInstance().getCurrentUser();
@@ -463,11 +463,10 @@ public class bookingStudio extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnSubmit;
+    private javax.swing.JButton cancelBtn;
     private javax.swing.JTextField fieldNama;
     private javax.swing.JTextField fieldStudio;
     private javax.swing.JTextField fieldTotal;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel2;
@@ -479,5 +478,6 @@ public class bookingStudio extends javax.swing.JFrame {
     private javax.swing.JSpinner spinnerJamMulai;
     private javax.swing.JSpinner spinnerJamSelesai;
     private javax.swing.JSpinner spinnerTanggal;
+    private javax.swing.JButton submitBtn;
     // End of variables declaration//GEN-END:variables
 }
