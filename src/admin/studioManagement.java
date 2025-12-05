@@ -68,7 +68,7 @@ public class studioManagement extends javax.swing.JFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "ID", "Nama Studio", "Harga", "Deskripsi", "Status"
+                "ID", "Studio Name", "Price", "Description", "Status"
             }
         ));
         jScrollPane1.setViewportView(tableStudios);
@@ -80,7 +80,7 @@ public class studioManagement extends javax.swing.JFrame {
             }
         });
 
-        btnEditStudio.setText("UPDATE");
+        btnEditStudio.setText("EDIT");
         btnEditStudio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEditStudioActionPerformed(evt);
@@ -115,15 +115,15 @@ public class studioManagement extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE)
                 .addContainerGap())
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(22, 22, 22)
+                .addGap(29, 29, 29)
+                .addComponent(btnBack)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnAddStudio)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnDeleteStudio)
-                .addGap(12, 12, 12)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnEditStudio)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnBack)
-                .addGap(29, 29, 29))
+                .addGap(24, 24, 24))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -156,21 +156,21 @@ public class studioManagement extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
     
     private void setupTable() {
-        String[] columns = {"ID", "Nama Studio", "Harga/Jam", "Deskripsi", "Status"};
+        String[] columns = {"ID", "Studio Name", "Price/hour", "Description", "Status"};
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false; // Table tidak bisa di-edit langsung
+                return false; 
             }
         };
         tableStudios.setModel(tableModel);
 
         // Set column width
         tableStudios.getColumnModel().getColumn(0).setPreferredWidth(30);  // ID
-        tableStudios.getColumnModel().getColumn(1).setPreferredWidth(100); // Nama
-        tableStudios.getColumnModel().getColumn(2).setPreferredWidth(80);  // Harga
-        tableStudios.getColumnModel().getColumn(3).setPreferredWidth(150); // Deskripsi
-        tableStudios.getColumnModel().getColumn(4).setPreferredWidth(80);  // Status
+        tableStudios.getColumnModel().getColumn(1).setPreferredWidth(80); // Nama
+        tableStudios.getColumnModel().getColumn(2).setPreferredWidth(50);  // Harga
+        tableStudios.getColumnModel().getColumn(3).setPreferredWidth(200); // Deskripsi
+        tableStudios.getColumnModel().getColumn(4).setPreferredWidth(40);  // Status
     }
     
     private void loadStudios(){
@@ -201,7 +201,7 @@ public class studioManagement extends javax.swing.JFrame {
         int selectedRow = tableStudios.getSelectedRow();
         
         if(selectedRow == -1){
-            JOptionPane.showMessageDialog(this, "Pilih studio yang ingin di-edit!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Select a row before editing!", "Warning", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
@@ -218,7 +218,7 @@ public class studioManagement extends javax.swing.JFrame {
         int selectedRow = tableStudios.getSelectedRow();
         
         if(selectedRow == -1){
-            JOptionPane.showMessageDialog(this, "Pilih studio yang akan diedit!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Select a row before deleting!", "Warning", JOptionPane.WARNING_MESSAGE);
             return;
         }
         
@@ -226,16 +226,16 @@ public class studioManagement extends javax.swing.JFrame {
         String studioName = (String) tableModel.getValueAt(selectedRow, 1);
         
         int confirm = JOptionPane.showConfirmDialog(this,
-                "Apakah Anda yakin ingin menghapus studio '" + studioName + "'?",
-                "Konfirmasi Hapus",
+                "Are you sure you want to delete '" + studioName + "'?",
+                "Delete Confirmation",
                 JOptionPane.YES_NO_OPTION);
 
         if (confirm == JOptionPane.YES_OPTION) {
             if (studioDAO.delete(studioID)) {
-                JOptionPane.showMessageDialog(this, "Studio berhasil dihapus!");
+                JOptionPane.showMessageDialog(this, "Studio succesfully deleted!");
                 loadStudios();
             } else {
-                JOptionPane.showMessageDialog(this, "Gagal menghapus studio!", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Failed to delete studio!", "Error", JOptionPane.ERROR_MESSAGE);
             }
         }
     }//GEN-LAST:event_btnDeleteStudioActionPerformed

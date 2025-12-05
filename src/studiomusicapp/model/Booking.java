@@ -16,6 +16,9 @@ public class Booking {
     private Timestamp endTime;
     private double totalPrice;
     private String status;
+    private String userName;
+    private String studioName;
+    private String email;
 
     public Booking(){}
 
@@ -56,6 +59,18 @@ public class Booking {
     public String getStatus(){
         return status;
     }
+    
+    public String getUserName(){
+        return userName;
+    }
+
+    public String getStudioName(){
+        return studioName;
+    }
+    
+    public String getEmail(){
+        return email;
+    }
 
     public void setId(int id){
         this.id = id;
@@ -85,4 +100,15 @@ public class Booking {
         this.status = status;
     }
 
+    public void setUserName(String userName){
+        this.userName = userName;
+    }
+
+    public void setStudioName(String studioName){
+        this.studioName = studioName;
+    }
+    
+    public void setEmail(String email){
+        this.email = email;
+    }
 }

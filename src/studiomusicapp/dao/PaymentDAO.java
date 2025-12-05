@@ -25,10 +25,10 @@ public class PaymentDAO {
             while(rs.next()){
                 list.add(new Payment(
                     rs.getInt("id"),
-                    rs.getInt("bookingId"),
-                    rs.getDouble("amount"),
-                    rs.getString("payment_method"),
-                    rs.getTimestamp("paidAt"),
+                    rs.getInt("booking_id"),
+                    rs.getDouble("paid_amount"),
+                    rs.getString("method"),
+                    rs.getTimestamp("paid_at"),
                     rs.getString("status")
                 ));
             }

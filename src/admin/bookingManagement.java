@@ -4,6 +4,11 @@
  */
 package admin;
 
+import java.util.ArrayList;
+import javax.swing.table.DefaultTableModel;
+import studiomusicapp.dao.*;
+import studiomusicapp.model.*;
+
 /**
  *
  * @author ASUS
@@ -11,12 +16,22 @@ package admin;
 public class bookingManagement extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(bookingManagement.class.getName());
+    private BookingDAO bookingDAO;
+    private DefaultTableModel tableModel;
+    private UserDAO userDAO;
 
     /**
      * Creates new form bookingManagement
      */
     public bookingManagement() {
         initComponents();
+        bookingDAO = new BookingDAO();
+        userDAO = new UserDAO();
+        setLocationRelativeTo(null);
+        setTitle("Booking Management - Studio Music");
+        
+        setupTable();
+        loadBook();
     }
 
     /**
@@ -31,7 +46,7 @@ public class bookingManagement extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tableBooks = new javax.swing.JTable();
         backBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -43,20 +58,20 @@ public class bookingManagement extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("BOOKING");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tableBooks.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Customer", "Studio", "Date", "Time", "Total", "Status"
+                "ID", "Customer", "Email", "Studio", "Date", "Time", "Total", "Status"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(6).setResizable(false);
+        jScrollPane1.setViewportView(tableBooks);
+        if (tableBooks.getColumnModel().getColumnCount() > 0) {
+            tableBooks.getColumnModel().getColumn(6).setResizable(false);
         }
 
         backBtn.setText("BACK");
@@ -70,18 +85,19 @@ public class bookingManagement extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(backBtn)
-                .addGap(45, 45, 45))
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 554, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(backBtn))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 707, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(14, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(jLabel1)
-                .addGap(202, 202, 202))
+                .addGap(273, 273, 273))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -90,9 +106,9 @@ public class bookingManagement extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
                 .addComponent(backBtn)
-                .addGap(23, 23, 23))
+                .addGap(21, 21, 21))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -112,7 +128,55 @@ public class bookingManagement extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    
+    private void setupTable() {
+        String[] columns = {"ID", "Customer", "Email", "Studio", "Date", "Time", "Total", "Status"};
+        tableModel = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false; 
+            }
+        };
+        tableBooks.setModel(tableModel);
 
+        tableBooks.getColumnModel().getColumn(0).setPreferredWidth(10);
+        tableBooks.getColumnModel().getColumn(1).setPreferredWidth(90);
+        tableBooks.getColumnModel().getColumn(2).setPreferredWidth(120);
+        tableBooks.getColumnModel().getColumn(3).setPreferredWidth(80);
+        tableBooks.getColumnModel().getColumn(4).setPreferredWidth(60); 
+        tableBooks.getColumnModel().getColumn(5).setPreferredWidth(70); 
+        tableBooks.getColumnModel().getColumn(6).setPreferredWidth(60); 
+        tableBooks.getColumnModel().getColumn(7).setPreferredWidth(30); 
+    }
+    
+    private void loadBook(){
+        tableModel.setRowCount(0);
+
+        ArrayList<Booking> books = bookingDAO.getAllWithDetails();
+        for(Booking book : books){
+            String startDate = new java.text.SimpleDateFormat("dd-MM-yyyy").format(book.getStartTime());
+            String startTimeStr = new java.text.SimpleDateFormat("HH:mm").format(book.getStartTime());
+            String endTimeStr = new java.text.SimpleDateFormat("HH:mm").format(book.getEndTime());
+            String timeRange = startTimeStr + " - " + endTimeStr;
+
+            Object[] row = {
+                book.getId(),
+                book.getUserName(),
+                book.getEmail(),
+                book.getStudioName(),
+                startDate,
+                timeRange,
+                "Rp " + String.format("%,.0f", book.getTotalPrice()),
+                book.getStatus().toUpperCase()
+            };
+            tableModel.addRow(row);
+        }
+    }
+
+   public void refreshTable(){
+       loadBook();
+   }
+    
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
         new adminDashboard().setVisible(true);
         this.dispose();
@@ -148,6 +212,6 @@ public class bookingManagement extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tableBooks;
     // End of variables declaration//GEN-END:variables
 }
