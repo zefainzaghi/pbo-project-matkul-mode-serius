@@ -55,7 +55,7 @@ public class editStudio extends javax.swing.JFrame {
         clearBtn = new javax.swing.JButton();
         btnSave1 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        fieldDeskripsi = new javax.swing.JTextArea();
         backBtn = new javax.swing.JButton();
 
         jButton1.setText("Save");
@@ -102,9 +102,9 @@ public class editStudio extends javax.swing.JFrame {
             }
         });
 
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jScrollPane1.setViewportView(jTextArea1);
+        fieldDeskripsi.setColumns(20);
+        fieldDeskripsi.setRows(5);
+        jScrollPane1.setViewportView(fieldDeskripsi);
 
         backBtn.setText("BACK");
         backBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -212,7 +212,7 @@ public class editStudio extends javax.swing.JFrame {
     private void btnSave1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSave1ActionPerformed
         String name = fieldNamaStudio.getText().trim();
         String priceStr = fieldHarga.getText().trim();
-        String description = txtDeskripsi.getText().trim();
+        String description = fieldDeskripsi.getText().trim();
         String status = (String) comboBoxStatus.getSelectedItem();
 
         // Validation
@@ -269,16 +269,10 @@ public class editStudio extends javax.swing.JFrame {
     private void loadStudioData(){
         fieldNamaStudio.setText(currentStudio.getName());
         fieldHarga.setText(String.valueOf(currentStudio.getPricePerHour()));
-        txtDeskripsi.setText(currentStudio.getDescription());
+        fieldDeskripsi.setText(currentStudio.getDescription());
         comboBoxStatus.setSelectedItem(currentStudio.getStatus());
     }
-    
-    private void clearFields() {
-        fieldNamaStudio.setText("");
-        fieldHarga.setText("");
-        txtDeskripsi.setText("");
-        comboBoxStatus.setSelectedIndex(0);
-    }
+   
     
     /**
      * @param args the command line arguments
@@ -308,6 +302,7 @@ public class editStudio extends javax.swing.JFrame {
     private javax.swing.JButton btnSave1;
     private javax.swing.JButton clearBtn;
     private javax.swing.JComboBox<String> comboBoxStatus;
+    private javax.swing.JTextArea fieldDeskripsi;
     private javax.swing.JTextField fieldHarga;
     private javax.swing.JTextField fieldNamaStudio;
     private javax.swing.JButton jButton1;
@@ -316,11 +311,9 @@ public class editStudio extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel labelDeskripsi2;
     private javax.swing.JLabel labelHarga;
     private javax.swing.JLabel labelNamaStudio2;
     private javax.swing.JLabel labelStatus;
-    private javax.swing.JTextArea txtDeskripsi;
     // End of variables declaration//GEN-END:variables
 }

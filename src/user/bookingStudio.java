@@ -327,9 +327,7 @@ public class bookingStudio extends javax.swing.JFrame {
         }
 
         if (selectedStudio != null) {
-            comboBoxStudio.removeAllItems();
-            comboBoxStudio.addItem(selectedStudio.getName());
-            comboBoxStudio.setEnabled(false); // Disable karena sudah dipilih
+            fieldStudio.setText(selectedStudio.getName());
         } else {
             JOptionPane.showMessageDialog(this, "Studio tidak valid!");
             new listStudio().setVisible(true);
@@ -338,20 +336,19 @@ public class bookingStudio extends javax.swing.JFrame {
     }
     
     private void setupComponents() {
-        SpinnerDateModel dateModel = new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
+        SpinnerDateModel dateModel = new SpinnerDateModel(new Date(), null, null, Calendar.DATE);
         spinnerTanggal.setModel(dateModel);
-        JSpinner.DateEditor dateEditor = new JSpinner.DateEditor(spinnerTanggal, "yyyy-MM-dd");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
+        JSpinner.DateEditor dateEditor = new JSpinner.DateEditor(spinnerTanggal, dateFormat.toPattern());
         spinnerTanggal.setEditor(dateEditor);
 
-        // Jam mulai default
         Calendar calendar = Calendar.getInstance();
-        calendar.set(Calendar.HOUR_OF_DAY, 9);
+        calendar.set(Calendar.HOUR_OF_DAY, 8);
         calendar.set(Calendar.MINUTE, 0);
         SpinnerDateModel startModel = new SpinnerDateModel(calendar.getTime(), null, null, Calendar.HOUR_OF_DAY);
         spinnerJamMulai.setModel(startModel);
         spinnerJamMulai.setEditor(new JSpinner.DateEditor(spinnerJamMulai, "HH:mm"));
 
-        // Jam selesai default
         calendar.set(Calendar.HOUR_OF_DAY, 10);
         SpinnerDateModel endModel = new SpinnerDateModel(calendar.getTime(), null, null, Calendar.HOUR_OF_DAY);
         spinnerJamSelesai.setModel(endModel);
@@ -362,13 +359,13 @@ public class bookingStudio extends javax.swing.JFrame {
         calculateTotal();
         
         spinnerJamMulai.addChangeListener(e -> {
-            validateOperatingHours();
             calculateTotal();
+            validateOperatingHours();
         });
 
         spinnerJamSelesai.addChangeListener(e -> {
-            validateOperatingHours();
             calculateTotal();
+            validateOperatingHours();
         });
 
     }
@@ -413,19 +410,40 @@ public class bookingStudio extends javax.swing.JFrame {
         }
     }
     
+    private Date combineDateAndTime(Date datePart, Date timePart) {
+        Calendar dateCal = Calendar.getInstance();
+        dateCal.setTime(datePart); // Ambil Tahun, Bulan, Tanggal dari datePart
+
+        Calendar timeCal = Calendar.getInstance();
+        timeCal.setTime(timePart); // Ambil Jam, Menit, Detik dari timePart
+
+        // Gabungkan waktu ke tanggal
+        dateCal.set(Calendar.HOUR_OF_DAY, timeCal.get(Calendar.HOUR_OF_DAY));
+        dateCal.set(Calendar.MINUTE, timeCal.get(Calendar.MINUTE));
+        dateCal.set(Calendar.SECOND, 0); // Atur Detik ke 0 untuk presisi
+        dateCal.set(Calendar.MILLISECOND, 0); // Atur Milidetik ke 0
+
+        return dateCal.getTime();
+    }
+    
     private void calculateTotal() {
         try {
             if (selectedStudio == null) {
+                fieldTotal.setText("Select Studio"); // Lebih informatif
                 return;
             }
 
-            Date startTime = (Date) spinnerJamMulai.getValue();
-            Date endTime = (Date) spinnerJamSelesai.getValue();
+            // Ambil Tanggal dari spinnerTanggal
+            Date selectedDate = (Date) spinnerTanggal.getValue();
 
-            // Calculate hours difference
+            // Gabungkan tanggal dengan Waktu Mulai dan Selesai
+            Date startTime = combineDateAndTime(selectedDate, (Date) spinnerJamMulai.getValue());
+            Date endTime = combineDateAndTime(selectedDate, (Date) spinnerJamSelesai.getValue());
+
             long diffInMillis = endTime.getTime() - startTime.getTime();
             double hours = diffInMillis / (1000.0 * 60 * 60);
 
+            // Tambahkan validasi yang lebih kuat untuk memastikan jam selesai > jam mulai
             if (hours <= 0) {
                 fieldTotal.setText("Invalid time");
                 return;
@@ -436,7 +454,7 @@ public class bookingStudio extends javax.swing.JFrame {
 
         } catch (Exception e) {
             fieldTotal.setText("Error");
-        }
+        }   
     }
     /**
      * @param args the command line arguments
@@ -459,7 +477,6 @@ public class bookingStudio extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
