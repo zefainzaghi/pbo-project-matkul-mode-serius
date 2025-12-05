@@ -102,10 +102,10 @@ public class login extends javax.swing.JFrame {
                                     .addComponent(fieldEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
                                     .addComponent(fieldPassword)))))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(185, 185, 185)
+                        .addGap(186, 186, 186)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButton1)
-                            .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(104, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -127,7 +127,7 @@ public class login extends javax.swing.JFrame {
                 .addComponent(btnLogin)
                 .addGap(18, 18, 18)
                 .addComponent(jButton1)
-                .addGap(29, 29, 29))
+                .addGap(55, 55, 55))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -138,7 +138,7 @@ public class login extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -149,7 +149,7 @@ public class login extends javax.swing.JFrame {
         String password = new String(fieldPassword.getPassword()).trim();
         
         if(email.isEmpty() || password.isEmpty()){
-            JOptionPane.showMessageDialog(this, "Email dan Password tidak boleh kosong!");
+            JOptionPane.showMessageDialog(this, "Email and Password cannot be empty!");
             return;
         }
         
@@ -159,18 +159,18 @@ public class login extends javax.swing.JFrame {
             SessionManager.getInstance().setCurrentUser(user);
             
             if(user.getRoleId() == 1){
-                JOptionPane.showMessageDialog(this, "Login Berhasil!, Selamat datang Admin" + user.getName());
+                JOptionPane.showMessageDialog(this, "Login Succesfull, Welcome Admin" + user.getName());
                 new adminDashboard().setVisible(true);
             }
             
             if(user.getRoleId() == 2){
-                JOptionPane.showMessageDialog(this, "Login Berhasil!, Selamat datang User " + user.getName());
+                JOptionPane.showMessageDialog(this, "Login Succesfull, Welcome User " + user.getName());
                 new userDashboard().setVisible(true);
             }
             
             this.dispose();
         } else {
-            JOptionPane.showMessageDialog(this, "Email atau Password salah!", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Email or Password wrong!", "Error", JOptionPane.ERROR_MESSAGE);
         }
         
         

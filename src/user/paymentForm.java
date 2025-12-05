@@ -43,9 +43,9 @@ public class paymentForm extends javax.swing.JFrame {
     private void setupPaymentForm() {
         // Setup payment methods
         comboBoxMetode.removeAllItems();
-        comboBoxMetode.addItem("cash");
-        comboBoxMetode.addItem("transfer");
-        comboBoxMetode.addItem("qris");
+        comboBoxMetode.addItem("Cash");
+        comboBoxMetode.addItem("Transfer");
+        comboBoxMetode.addItem("Qris");
 
         // Set booking ID (read-only)
         fieldBook.setText(String.valueOf(bookingId));
@@ -115,12 +115,6 @@ public class paymentForm extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(102, 102, 102)
-                .addComponent(btnBayar)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnCancel)
-                .addGap(107, 107, 107))
-            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(149, 149, 149)
@@ -141,6 +135,12 @@ public class paymentForm extends javax.swing.JFrame {
                                     .addComponent(comboBoxMetode, 0, 165, Short.MAX_VALUE)
                                     .addComponent(fieldTotalBiaya))))))
                 .addContainerGap(81, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(97, 97, 97)
+                .addComponent(btnCancel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnBayar)
+                .addGap(107, 107, 107))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -182,8 +182,8 @@ public class paymentForm extends javax.swing.JFrame {
 
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
         int confirm = JOptionPane.showConfirmDialog(this,
-                "Batalkan pembayaran?\nBooking Anda akan tetap tersimpan dengan status 'pending'.",
-                "Konfirmasi",
+                "Cancel Payment?\nYour booking will still be saved as 'pending'.",
+                "Confirmation",
                 JOptionPane.YES_NO_OPTION);
 
         if (confirm == JOptionPane.YES_OPTION) {
@@ -196,7 +196,7 @@ public class paymentForm extends javax.swing.JFrame {
         try {
             // Validation
             if (bookingId <= 0) {
-                JOptionPane.showMessageDialog(this, "Booking ID tidak valid!", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Booking ID not valid!", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
@@ -204,11 +204,11 @@ public class paymentForm extends javax.swing.JFrame {
 
             // Confirmation
             int confirm = JOptionPane.showConfirmDialog(this,
-                    "Konfirmasi pembayaran?\n"
+                    "Confirm Payment?\n"
                     + "Booking ID: " + bookingId + "\n"
-                    + "Metode: " + paymentMethod.toUpperCase() + "\n"
+                    + "Method: " + paymentMethod.toUpperCase() + "\n"
                     + "Total: Rp " + String.format("%,.0f", totalAmount),
-                    "Konfirmasi Pembayaran",
+                    "Payment Confirmation",
                     JOptionPane.YES_NO_OPTION);
 
             if (confirm != JOptionPane.YES_OPTION) {
@@ -228,12 +228,12 @@ public class paymentForm extends javax.swing.JFrame {
                 // Update booking status to 'paid'
                 if (bookingDAO.updateStatus(bookingId, "paid")) {
                     JOptionPane.showMessageDialog(this,
-                            "Pembayaran berhasil!\n"
+                            "Payment Success!\n"
                             + "Booking ID: " + bookingId + "\n"
-                            + "Metode: " + paymentMethod.toUpperCase() + "\n"
+                            + "Method: " + paymentMethod.toUpperCase() + "\n"
                             + "Total: Rp " + String.format("%,.0f", totalAmount) + "\n\n"
-                            + "Terima kasih!",
-                            "Pembayaran Berhasil",
+                            + "Thank you!",
+                            "Payment Success",
                             JOptionPane.INFORMATION_MESSAGE);
 
                     // Redirect to user dashboard
@@ -241,13 +241,13 @@ public class paymentForm extends javax.swing.JFrame {
                     this.dispose();
                 } else {
                     JOptionPane.showMessageDialog(this,
-                            "Pembayaran tersimpan tetapi gagal update status booking!",
+                            "Payment saved but failed to update booking status",
                             "Warning",
                             JOptionPane.WARNING_MESSAGE);
                 }
             } else {
                 JOptionPane.showMessageDialog(this,
-                        "Gagal memproses pembayaran!",
+                        "Failed to Process Payment!",
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
             }

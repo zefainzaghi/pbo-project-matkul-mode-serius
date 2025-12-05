@@ -15,7 +15,7 @@ import studiomusicapp.model.Booking;
  * @author MyBook Hype AMD
  */
 public class BookingDAO {
-    public ArrayList<Booking> getAllBookings(){
+    public ArrayList<Booking> getAll(){
         ArrayList<Booking> list = new ArrayList<>();
         String sql = "SELECT * FROM bookings";
         try {
@@ -179,5 +179,38 @@ public class BookingDAO {
             e.printStackTrace();
         }
         return false;
+    }
+    
+    public ArrayList<Booking> getAllWithDetails(){
+        ArrayList<Booking> list = new ArrayList<>();
+        String sql = "SELECT b.*, u.name as user_name, u.email as email, s.name as studio_name " +
+                     "FROM bookings b " +
+                     "JOIN users u ON b.user_id = u.id " +
+                     "JOIN studios s ON b.studio_id = s.id " +
+                     "ORDER BY b.id DESC";
+        try {
+            Connection conn = DatabaseConnection.getConnection();
+            Statement st = conn.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+
+            while(rs.next()){
+                Booking booking = new Booking(
+                    rs.getInt("id"),
+                    rs.getInt("user_id"),
+                    rs.getInt("studio_id"),
+                    rs.getTimestamp("start_time"),
+                    rs.getTimestamp("end_time"),
+                    rs.getDouble("total_price"),
+                    rs.getString("status")
+                );
+                booking.setUserName(rs.getString("user_name"));
+                booking.setEmail(rs.getString("email"));
+                booking.setStudioName(rs.getString("studio_name"));
+                list.add(booking);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
     }
 }

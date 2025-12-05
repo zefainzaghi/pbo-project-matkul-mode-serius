@@ -4,7 +4,10 @@
  */
 package admin;
 
-import user.listStudio;
+import java.util.ArrayList;
+import javax.swing.table.DefaultTableModel;
+import studiomusicapp.dao.*;
+import studiomusicapp.model.*;
 
 /**
  *
@@ -13,12 +16,22 @@ import user.listStudio;
 public class paymentManagement extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(paymentManagement.class.getName());
+    private PaymentDAO paymentDAO;
+    private DefaultTableModel tableModel;
+    private UserDAO userDAO;
 
     /**
      * Creates new form paymentManagement
      */
     public paymentManagement() {
         initComponents();
+        paymentDAO = new PaymentDAO();
+        userDAO = new UserDAO();
+        setLocationRelativeTo(null);
+        setTitle("Payment Management - Studio Music");
+        
+        setupTable();
+        loadPay();
     }
 
     /**
@@ -33,7 +46,7 @@ public class paymentManagement extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tablePay = new javax.swing.JTable();
         backBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -45,18 +58,18 @@ public class paymentManagement extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("PAYMENT");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tablePay.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Payment ID", "Booking ID", "Total", "Method", "Timestamp", "Status"
+                "Payment ID", "Booking ID", "Total", "Method", "Date", "Time", "Status"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tablePay);
 
         backBtn.setText("BACK");
         backBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -70,29 +83,29 @@ public class paymentManagement extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(338, 338, 338)
-                .addComponent(jLabel1)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(23, 23, 23)
+                .addComponent(backBtn)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 786, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 650, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(6, 6, 6))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(backBtn)
-                        .addGap(75, 75, 75))))
+                        .addComponent(jLabel1)
+                        .addGap(241, 241, 241))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(13, 13, 13)
+                .addGap(19, 19, 19)
                 .addComponent(jLabel1)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
                 .addComponent(backBtn)
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addGap(22, 22, 22))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -110,7 +123,51 @@ public class paymentManagement extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    
+    private void setupTable() {
+        String[] columns = {"Payment ID", "Booking ID", "Total", "Method", "Date", "Time", "Status"};
+        tableModel = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false; 
+            }
+        };
+        tablePay.setModel(tableModel);
 
+        tablePay.getColumnModel().getColumn(0).setPreferredWidth(30);
+        tablePay.getColumnModel().getColumn(1).setPreferredWidth(30);
+        tablePay.getColumnModel().getColumn(2).setPreferredWidth(60);
+        tablePay.getColumnModel().getColumn(3).setPreferredWidth(50); 
+        tablePay.getColumnModel().getColumn(4).setPreferredWidth(50); 
+        tablePay.getColumnModel().getColumn(5).setPreferredWidth(50); 
+        tablePay.getColumnModel().getColumn(6).setPreferredWidth(60); 
+    }
+    
+    private void loadPay(){
+        tableModel.setRowCount(0);
+
+        ArrayList<Payment> pays = paymentDAO.getAll();
+        for(Payment pay : pays){
+            String date = new java.text.SimpleDateFormat("dd-MM-yyyy").format(pay.getPaidAt());
+            String time = new java.text.SimpleDateFormat("HH:mm").format(pay.getPaidAt());
+
+            Object[] row = {
+                pay.getId(),
+                pay.getBookingId(),
+                "Rp " + String.format("%,.0f", pay.getAmount()),
+                pay.getPaymentMethod().toUpperCase(),
+                date,
+                time,
+                pay.getStatus().toUpperCase()
+            };
+            tableModel.addRow(row);
+        }
+    }
+
+   public void refreshTable(){
+       loadPay();
+   }
+    
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
         new adminDashboard().setVisible(true);
         this.dispose();
@@ -146,6 +203,6 @@ public class paymentManagement extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tablePay;
     // End of variables declaration//GEN-END:variables
 }

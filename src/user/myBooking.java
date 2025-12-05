@@ -98,17 +98,19 @@ public class myBooking extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(153, 153, 153)
-                .addComponent(jLabel1)
-                .addContainerGap(153, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnBack)))
+                        .addContainerGap()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 530, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(153, 153, 153)
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addComponent(btnBack)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -144,7 +146,7 @@ public class myBooking extends javax.swing.JFrame {
     }//GEN-LAST:event_btnBackActionPerformed
     
     private void setupTable() {
-        String[] columns = {"Booking ID", "Studio", "Tanggal", "Jam Mulai", "Jam Selesai", "Total Biaya", "Status"};
+        String[] columns = {"ID", "Studio", "Date", "Start", "End", "Total", "Status"};
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -154,13 +156,13 @@ public class myBooking extends javax.swing.JFrame {
         jTable1.setModel(tableModel);
 
         // Set column width
-        jTable1.getColumnModel().getColumn(0).setPreferredWidth(80);  // Booking ID
-        jTable1.getColumnModel().getColumn(1).setPreferredWidth(120); // Studio
-        jTable1.getColumnModel().getColumn(2).setPreferredWidth(100); // Tanggal
-        jTable1.getColumnModel().getColumn(3).setPreferredWidth(80);  // Jam Mulai
-        jTable1.getColumnModel().getColumn(4).setPreferredWidth(80);  // Jam Selesai
-        jTable1.getColumnModel().getColumn(5).setPreferredWidth(120); // Total Biaya
-        jTable1.getColumnModel().getColumn(6).setPreferredWidth(80);  // Status
+        jTable1.getColumnModel().getColumn(0).setPreferredWidth(80); 
+        jTable1.getColumnModel().getColumn(1).setPreferredWidth(120); 
+        jTable1.getColumnModel().getColumn(2).setPreferredWidth(100); 
+        jTable1.getColumnModel().getColumn(3).setPreferredWidth(80);  
+        jTable1.getColumnModel().getColumn(4).setPreferredWidth(80);  
+        jTable1.getColumnModel().getColumn(5).setPreferredWidth(80); 
+        jTable1.getColumnModel().getColumn(6).setPreferredWidth(80); 
     }
     
     private void loadBookingData() {
