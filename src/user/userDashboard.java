@@ -56,6 +56,7 @@ public class userDashboard extends javax.swing.JFrame {
 
         btnList.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnList.setText("Booking");
+        btnList.setFocusPainted(false);
         btnList.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnListActionPerformed(evt);
@@ -64,6 +65,7 @@ public class userDashboard extends javax.swing.JFrame {
 
         btnMyBook.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnMyBook.setText("My Booking");
+        btnMyBook.setFocusPainted(false);
         btnMyBook.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnMyBookActionPerformed(evt);
@@ -72,6 +74,7 @@ public class userDashboard extends javax.swing.JFrame {
 
         btnLogout.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnLogout.setText("Logout");
+        btnLogout.setFocusPainted(false);
         btnLogout.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLogoutActionPerformed(evt);
@@ -170,9 +173,6 @@ public class userDashboard extends javax.swing.JFrame {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new userDashboard().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
