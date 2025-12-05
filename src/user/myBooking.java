@@ -3,7 +3,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package user;
-
+import javax.swing.table.DefaultTableModel;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import studiomusicapp.dao.BookingDAO;
+import studiomusicapp.dao.StudioDAO;
+import studiomusicapp.model.Booking;
+import studiomusicapp.model.Studio;
+import studiomusicapp.model.User;
+import studiomusicapp.util.SessionManager;
 /**
  *
  * @author ASUS
@@ -11,12 +19,26 @@ package user;
 public class myBooking extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(myBooking.class.getName());
-
+    private BookingDAO bookingDAO;
+    private StudioDAO studioDAO;
+    private DefaultTableModel tableModel;
+    private SimpleDateFormat dateFormat;
+    private SimpleDateFormat timeFormat;
     /**
      * Creates new form myBooking
      */
     public myBooking() {
         initComponents();
+        bookingDAO = new BookingDAO();
+        studioDAO = new StudioDAO();
+        dateFormat = new SimpleDateFormat("dd-MM-yyyy");
+        timeFormat = new SimpleDateFormat("HH:mm");
+
+        setLocationRelativeTo(null);
+        setTitle("My Booking - Studio Music");
+
+        setupTable();
+        loadBookingData();
     }
 
     /**
@@ -32,7 +54,7 @@ public class myBooking extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -64,7 +86,12 @@ public class myBooking extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(jTable1);
 
-        jButton1.setText("BACK");
+        btnBack.setText("BACK");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -80,7 +107,7 @@ public class myBooking extends javax.swing.JFrame {
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(jButton1)))
+                        .addComponent(btnBack)))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -91,7 +118,7 @@ public class myBooking extends javax.swing.JFrame {
                 .addGap(23, 23, 23)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jButton1)
+                .addComponent(btnBack)
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
@@ -111,6 +138,63 @@ public class myBooking extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        new userDashboard().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnBackActionPerformed
+    
+    private void setupTable() {
+        String[] columns = {"Booking ID", "Studio", "Tanggal", "Jam Mulai", "Jam Selesai", "Total Biaya", "Status"};
+        tableModel = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        jTable1.setModel(tableModel);
+
+        // Set column width
+        jTable1.getColumnModel().getColumn(0).setPreferredWidth(80);  // Booking ID
+        jTable1.getColumnModel().getColumn(1).setPreferredWidth(120); // Studio
+        jTable1.getColumnModel().getColumn(2).setPreferredWidth(100); // Tanggal
+        jTable1.getColumnModel().getColumn(3).setPreferredWidth(80);  // Jam Mulai
+        jTable1.getColumnModel().getColumn(4).setPreferredWidth(80);  // Jam Selesai
+        jTable1.getColumnModel().getColumn(5).setPreferredWidth(120); // Total Biaya
+        jTable1.getColumnModel().getColumn(6).setPreferredWidth(80);  // Status
+    }
+    
+    private void loadBookingData() {
+        tableModel.setRowCount(0);
+
+        // Get current user
+        User currentUser = SessionManager.getInstance().getCurrentUser();
+        if (currentUser == null) {
+            return;
+        }
+
+        // Get bookings for current user
+        ArrayList<Booking> bookings = bookingDAO.getBookingsByUserId(currentUser.getId());
+
+        for (Booking booking : bookings) {
+            // Get studio name
+            Studio studio = studioDAO.getById(booking.getStudioId());
+            String studioName = (studio != null) ? studio.getName() : "Unknown";
+
+            Object[] row = {
+                booking.getId(),
+                studioName,
+                dateFormat.format(booking.getStartTime()),
+                timeFormat.format(booking.getStartTime()),
+                timeFormat.format(booking.getEndTime()),
+                "Rp " + String.format("%,.0f", booking.getTotalPrice()),
+                booking.getStatus().toUpperCase()
+            };
+            tableModel.addRow(row);
+        }
+    }
+    
+    
+    
     /**
      * @param args the command line arguments
      */
@@ -137,7 +221,7 @@ public class myBooking extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnBack;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
