@@ -48,7 +48,9 @@ public class adminDashboard extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("MUSIC STUDIO");
 
-        btnManageStudio.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnManageStudio.setBackground(new java.awt.Color(153, 51, 0));
+        btnManageStudio.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnManageStudio.setForeground(new java.awt.Color(255, 255, 255));
         btnManageStudio.setText("STUDIO");
         btnManageStudio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
