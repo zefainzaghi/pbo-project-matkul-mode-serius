@@ -38,6 +38,7 @@ public class paymentManagement extends javax.swing.JFrame {
         
         setupTable();
         loadPay();
+        customizeComponents();
     }
     
     private void customizeComponents() {
