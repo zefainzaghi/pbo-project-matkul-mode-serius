@@ -5,9 +5,8 @@
 package admin;
 import studiomusicapp.dao.StudioDAO;
 import studiomusicapp.model.Studio;
-import javax.swing.JOptionPane;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
+import javax.swing.*;
+import java.awt.*;
 /**
  *
  * @author ASUS
@@ -27,8 +26,61 @@ public class addStudio extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         setTitle("Tambah Studio - Studio Music");
         clearFields();
+        customizeComponents();
+    }
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(btnSave, new Color(34, 139, 34), new Color(50, 205, 50));
+        styleButton(clearCancel, new Color(70, 70, 70), new Color(255, 165, 0));
+        styleButton(backCancel, new Color(255, 51, 51), new Color(220, 20, 60));
+
+        // Set font dan warna
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 12);
+        btnSave.setFont(buttonFont);
+        clearCancel.setFont(buttonFont);
+        backCancel.setFont(buttonFont);
+
+        btnSave.setForeground(Color.WHITE);
+        clearCancel.setForeground(Color.WHITE);
+        backCancel.setForeground(Color.WHITE);
+
+        // Remove border focus
+        btnSave.setFocusPainted(false);
+        clearCancel.setFocusPainted(false);
+        backCancel.setFocusPainted(false);
+
+        // Add cursor pointer
+        btnSave.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        clearCancel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        backCancel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // ComboBox styling
+        comboBoxStatus.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+
+        // TextField styling
+        Font fieldFont = new Font("Segoe UI", Font.PLAIN, 12);
+        fieldNamaStudio.setFont(fieldFont);
+        fieldHarga.setFont(fieldFont);
+        fieldDeskripsi.setFont(fieldFont);
     }
 
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                button.setBackground(hoverColor);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -157,12 +209,11 @@ public class addStudio extends javax.swing.JFrame {
                     .addComponent(comboBoxStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(clearCancel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnSave, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addComponent(backCancel))
-                .addGap(35, 35, 35))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(backCancel, javax.swing.GroupLayout.DEFAULT_SIZE, 84, Short.MAX_VALUE)
+                    .addComponent(clearCancel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnSave, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(23, 23, 23))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap(140, Short.MAX_VALUE)
                 .addComponent(jLabel1)

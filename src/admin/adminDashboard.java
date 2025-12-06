@@ -5,7 +5,8 @@
 package admin;
 import gui.login;
 import studiomusicapp.util.SessionManager;
-import javax.swing.JOptionPane;
+import javax.swing.*;
+import java.awt.*;
 /**
  *
  * @author ASUS
@@ -21,8 +22,59 @@ public class adminDashboard extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         setTitle("Admin Dashboard - Studio Music");
+        customizeComponents();
+    }
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(btnManageStudio, new Color(139, 69, 19), new Color(160, 82, 45));
+        styleButton(btnManageBooking, new Color(139, 69, 19), new Color(160, 82, 45));
+        styleButton(btnManagePayment, new Color(139, 69, 19), new Color(160, 82, 45));
+        styleButton(btnLogout, new Color(178, 34, 34), new Color(220, 20, 60));
+
+        // Set font dan warna untuk buttons
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 16);
+        btnManageStudio.setFont(buttonFont);
+        btnManageBooking.setFont(buttonFont);
+        btnManagePayment.setFont(buttonFont);
+        btnLogout.setFont(new Font("Segoe UI", Font.BOLD, 14));
+
+        // Set foreground color putih untuk semua button
+        btnManageStudio.setForeground(Color.WHITE);
+        btnManageBooking.setForeground(Color.WHITE);
+        btnManagePayment.setForeground(Color.WHITE);
+        btnLogout.setForeground(Color.WHITE);
+
+        // Remove border focus
+        btnManageStudio.setFocusPainted(false);
+        btnManageBooking.setFocusPainted(false);
+        btnManagePayment.setFocusPainted(false);
+        btnLogout.setFocusPainted(false);
+
+        // Add cursor pointer
+        btnManageStudio.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnManageBooking.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnManagePayment.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnLogout.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
 
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        // Add hover effect
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                button.setBackground(hoverColor);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

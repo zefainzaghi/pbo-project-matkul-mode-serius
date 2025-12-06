@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package gui;
-import javax.swing.JOptionPane;
+import javax.swing.*;
+import java.awt.*;
 import studiomusicapp.dao.UserDAO;
 import studiomusicapp.model.User;
 import studiomusicapp.util.SessionManager;
@@ -24,8 +25,76 @@ public class login extends javax.swing.JFrame {
         initComponents();
         userDAO = new UserDAO();
         setLocationRelativeTo(null);
+        setupUI();
+        customizeComponents();
+    }
+    
+    private void setupUI() {
+        setLocationRelativeTo(null);
+        setTitle("Music Studio - Login");
+        setResizable(false);
+        fieldPassword.setEchoChar('•');
+    }
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(btnLogin, new Color(34, 139, 34), new Color(50, 205, 50));
+        styleButton(btnRegister, new Color(70, 130, 180), new Color(100, 149, 237));
+
+        // Set font dan warna
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 13);
+        btnLogin.setFont(buttonFont);
+        btnRegister.setFont(buttonFont);
+
+        btnLogin.setForeground(Color.WHITE);
+        btnRegister.setForeground(Color.WHITE);
+
+        // Remove border focus
+        btnLogin.setFocusPainted(false);
+        btnRegister.setFocusPainted(false);
+
+        // Add cursor pointer
+        btnLogin.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnRegister.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // TextField styling
+        Font fieldFont = new Font("Segoe UI", Font.PLAIN, 13);
+        fieldEmail.setFont(fieldFont);
+        fieldPassword.setFont(fieldFont);
+
+        // Label styling
+        Font labelFont = new Font("Segoe UI", Font.PLAIN, 13);
+        labelUsname.setFont(labelFont);
+        labelPass.setFont(labelFont);
+
+        // Add rounded border to text fields
+        fieldEmail.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(139, 69, 19), 1),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        
+        fieldPassword.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(139, 69, 19), 1),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
     }
 
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                button.setBackground(hoverColor);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

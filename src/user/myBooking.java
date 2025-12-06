@@ -12,7 +12,9 @@ import studiomusicapp.model.Booking;
 import studiomusicapp.model.Studio;
 import studiomusicapp.model.User;
 import studiomusicapp.util.SessionManager;
-import javax.swing.JOptionPane;
+import javax.swing.*;
+import java.awt.*;
+import javax.swing.table.DefaultTableCellRenderer;
 /**
  *
  * @author ASUS
@@ -49,8 +51,73 @@ public class myBooking extends javax.swing.JFrame {
 
         setupTable();
         loadBookingData();
+        customizeComponents();
+    }
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(btnPay, new Color(34, 139, 34), new Color(50, 205, 50));
+        styleButton(btnCancel, new Color(178, 34, 34), new Color(220, 20, 60));
+        styleButton(btnBack, new Color(70, 70, 70), new Color(100, 100, 100));
+
+        // Set font dan warna
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 12);
+        btnPay.setFont(buttonFont);
+        btnCancel.setFont(buttonFont);
+        btnBack.setFont(buttonFont);
+
+        btnPay.setForeground(Color.WHITE);
+        btnCancel.setForeground(Color.WHITE);
+        btnBack.setForeground(Color.WHITE);
+
+        // Remove border focus
+        btnPay.setFocusPainted(false);
+        btnCancel.setFocusPainted(false);
+        btnBack.setFocusPainted(false);
+
+        // Add cursor pointer
+        btnPay.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnCancel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // Table styling
+        tableListBooking.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        tableListBooking.setRowHeight(25);
+        tableListBooking.setSelectionBackground(new Color(139, 69, 19));
+        tableListBooking.setSelectionForeground(Color.WHITE);
+        tableListBooking.setGridColor(new Color(200, 200, 200));
+
+        // Header styling
+        tableListBooking.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
+        tableListBooking.getTableHeader().setBackground(new Color(90, 45, 15));
+        tableListBooking.getTableHeader().setForeground(Color.WHITE);
+        tableListBooking.getTableHeader().setReorderingAllowed(false);
+
+        // Center align certain columns
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        tableListBooking.getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
+        tableListBooking.getColumnModel().getColumn(6).setCellRenderer(centerRenderer);
     }
 
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                if (button.isEnabled()) {
+                    button.setBackground(hoverColor);
+                }
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

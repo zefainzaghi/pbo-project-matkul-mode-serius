@@ -4,10 +4,12 @@
  */
 package user;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
 import java.util.ArrayList;
 import studiomusicapp.dao.StudioDAO;
 import studiomusicapp.model.Studio;
-import javax.swing.JOptionPane;
+import javax.swing.*;
+import java.awt.*;
 /**
  *
  * @author ASUS
@@ -29,8 +31,65 @@ public class listStudio extends javax.swing.JFrame {
 
         setupTable();
         loadTableData();
+        customizeComponents();
+    }
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(btnBooking, new Color(34, 139, 34), new Color(50, 205, 50));
+        styleButton(btnBack, new Color(70, 70, 70), new Color(100, 100, 100));
+
+        // Set font dan warna
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 12);
+        btnBooking.setFont(buttonFont);
+        btnBack.setFont(buttonFont);
+
+        btnBooking.setForeground(Color.WHITE);
+        btnBack.setForeground(Color.WHITE);
+
+        // Remove border focus
+        btnBooking.setFocusPainted(false);
+        btnBack.setFocusPainted(false);
+
+        // Add cursor pointer
+        btnBooking.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // Table styling
+        jTable1.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        jTable1.setRowHeight(25);
+        jTable1.setSelectionBackground(new Color(139, 69, 19));
+        jTable1.setSelectionForeground(Color.WHITE);
+        jTable1.setGridColor(new Color(200, 200, 200));
+
+        // Header styling
+        jTable1.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
+        jTable1.getTableHeader().setBackground(new Color(90, 45, 15));
+        jTable1.getTableHeader().setForeground(Color.WHITE);
+        jTable1.getTableHeader().setReorderingAllowed(false);
+
+        // Center align status column
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        jTable1.getColumnModel().getColumn(2).setCellRenderer(centerRenderer);
     }
 
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                button.setBackground(hoverColor);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

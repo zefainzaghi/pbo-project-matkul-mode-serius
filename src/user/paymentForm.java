@@ -8,6 +8,8 @@ import studiomusicapp.dao.PaymentDAO;
 import studiomusicapp.dao.BookingDAO;
 import studiomusicapp.model.Payment;
 import java.sql.Timestamp;
+import javax.swing.*;
+import java.awt.*;
 /**
  *
  * @author ASUS
@@ -35,11 +37,75 @@ public class paymentForm extends javax.swing.JFrame {
         
         setupPaymentForm();
         loadPaymentData(bookingId, totalAmount);
+        customizeComponents();
     }
     
     public paymentForm() {
         this(0, 0.0);
     }
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(btnBayar, new Color(34, 139, 34), new Color(50, 205, 50));
+        styleButton(btnCancel, new Color(70, 70, 70), new Color(100, 100, 100));
+
+        // Set font dan warna
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 13);
+        btnBayar.setFont(buttonFont);
+        btnCancel.setFont(buttonFont);
+
+        btnBayar.setForeground(Color.WHITE);
+        btnCancel.setForeground(Color.WHITE);
+
+        // Remove border focus
+        btnBayar.setFocusPainted(false);
+        btnCancel.setFocusPainted(false);
+
+        // Add cursor pointer
+        btnBayar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnCancel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // TextField styling
+        Font fieldFont = new Font("Segoe UI", Font.PLAIN, 13);
+        fieldBook.setFont(fieldFont);
+        fieldTotalBiaya.setFont(fieldFont);
+
+        // Label styling
+        Font labelFont = new Font("Segoe UI", Font.PLAIN, 13);
+        labelBook.setFont(labelFont);
+        labelMetodePmbyrn.setFont(labelFont);
+        labelTotalBiaya.setFont(labelFont);
+
+        // ComboBox styling
+        comboBoxMetode.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+
+        // Add borders
+        fieldBook.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(139, 69, 19), 1),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        fieldTotalBiaya.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(139, 69, 19), 1),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+    }
+
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                button.setBackground(hoverColor);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
+
     
     private void setupPaymentForm() {
         // Setup payment methods

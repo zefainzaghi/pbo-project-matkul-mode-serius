@@ -4,7 +4,13 @@
  */
 package admin;
 
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
 import java.util.ArrayList;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import studiomusicapp.dao.*;
 import studiomusicapp.model.*;
@@ -33,7 +39,63 @@ public class paymentManagement extends javax.swing.JFrame {
         setupTable();
         loadPay();
     }
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(btnBack, new Color(70, 70, 70), new Color(100, 100, 100));
 
+        // Set font dan warna
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 12);
+        btnBack.setFont(buttonFont);
+
+        // Set foreground color
+        btnBack.setForeground(Color.WHITE);
+
+        // Remove border focus
+        btnBack.setFocusPainted(false);
+
+        // Add cursor pointer
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // Table styling
+        tablePay.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        tablePay.setRowHeight(25);
+        tablePay.setSelectionBackground(new Color(139, 69, 19));
+        tablePay.setSelectionForeground(Color.WHITE);
+        tablePay.setGridColor(new Color(200, 200, 200));
+
+        // Header styling
+        tablePay.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
+        tablePay.getTableHeader().setBackground(new Color(90, 45, 15));
+        tablePay.getTableHeader().setBackground(new Color(90, 45, 15));
+        tablePay.getTableHeader().setForeground(Color.WHITE);
+        tablePay.getTableHeader().setReorderingAllowed(false);
+
+        // Center align columns
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        tablePay.getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
+        tablePay.getColumnModel().getColumn(4).setCellRenderer(centerRenderer);
+    }
+
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                if (button.isEnabled()) {
+                    button.setBackground(hoverColor);
+                }
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -47,7 +109,7 @@ public class paymentManagement extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablePay = new javax.swing.JTable();
-        backBtn = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -71,10 +133,10 @@ public class paymentManagement extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tablePay);
 
-        backBtn.setText("BACK");
-        backBtn.addActionListener(new java.awt.event.ActionListener() {
+        btnBack.setText("BACK");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                backBtnActionPerformed(evt);
+                btnBackActionPerformed(evt);
             }
         });
 
@@ -84,7 +146,7 @@ public class paymentManagement extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(23, 23, 23)
-                .addComponent(backBtn)
+                .addComponent(btnBack)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -104,7 +166,7 @@ public class paymentManagement extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
-                .addComponent(backBtn)
+                .addComponent(btnBack)
                 .addGap(22, 22, 22))
         );
 
@@ -168,10 +230,10 @@ public class paymentManagement extends javax.swing.JFrame {
        loadPay();
    }
     
-    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         new adminDashboard().setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_backBtnActionPerformed
+    }//GEN-LAST:event_btnBackActionPerformed
 
     /**
      * @param args the command line arguments
@@ -199,7 +261,7 @@ public class paymentManagement extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton backBtn;
+    private javax.swing.JButton btnBack;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;

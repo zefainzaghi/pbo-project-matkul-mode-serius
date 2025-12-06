@@ -3,8 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package admin;
-import javax.swing.JOptionPane;
+import javax.swing.*;
+import java.awt.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
 import java.util.ArrayList;
 import studiomusicapp.dao.StudioDAO;
 import studiomusicapp.model.Studio;
@@ -41,8 +43,79 @@ public class studioManagement extends javax.swing.JFrame {
         
         setupTable();
         loadStudios();
+        customizeComponents();
+    }
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(btnAddStudio, new Color(34, 139, 34), new Color(50, 205, 50));
+        styleButton(btnEditStudio, new Color(255, 140, 0), new Color(255, 165, 0));
+        styleButton(btnDeleteStudio, new Color(178, 34, 34), new Color(220, 20, 60));
+        styleButton(btnBack, new Color(70, 70, 70), new Color(100, 100, 100));
+
+        // Set font dan warna
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 12);
+        btnAddStudio.setFont(buttonFont);
+        btnEditStudio.setFont(buttonFont);
+        btnDeleteStudio.setFont(buttonFont);
+        btnBack.setFont(buttonFont);
+
+        // Set foreground color
+        btnAddStudio.setForeground(Color.WHITE);
+        btnEditStudio.setForeground(Color.WHITE);
+        btnDeleteStudio.setForeground(Color.WHITE);
+        btnBack.setForeground(Color.WHITE);
+
+        // Remove border focus
+        btnAddStudio.setFocusPainted(false);
+        btnEditStudio.setFocusPainted(false);
+        btnDeleteStudio.setFocusPainted(false);
+        btnBack.setFocusPainted(false);
+
+        // Add cursor pointer
+        btnAddStudio.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnEditStudio.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnDeleteStudio.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // Table styling
+        tableStudios.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        tableStudios.setRowHeight(25);
+        tableStudios.setSelectionBackground(new Color(139, 69, 19));
+        tableStudios.setSelectionForeground(Color.WHITE);
+        tableStudios.setGridColor(new Color(200, 200, 200));
+
+        // Header styling
+        tableStudios.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
+        tableStudios.getTableHeader().setBackground(new Color(90, 45, 15));
+        tableStudios.getTableHeader().setForeground(Color.WHITE);
+        tableStudios.getTableHeader().setReorderingAllowed(false);
+
+        // Center align columns
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        tableStudios.getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
+        tableStudios.getColumnModel().getColumn(4).setCellRenderer(centerRenderer);
     }
 
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                if (button.isEnabled()) {
+                    button.setBackground(hoverColor);
+                }
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

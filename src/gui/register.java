@@ -4,7 +4,8 @@
  */
 package gui;
 
-import javax.swing.JOptionPane;
+import javax.swing.*;
+import java.awt.*;
 import studiomusicapp.dao.UserDAO;
 import studiomusicapp.model.User;
 import studiomusicapp.util.SessionManager;
@@ -23,6 +24,7 @@ public class register extends javax.swing.JFrame {
         initComponents();
         userDAO = new UserDAO();
         setupUI();
+        customizeComponents();
     }
 
     private void setupUI() {
@@ -33,6 +35,71 @@ public class register extends javax.swing.JFrame {
         passField.setEchoChar('•');
         confirmField.setEchoChar('•');
     }    
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(registerBtn, new Color(34, 139, 34), new Color(50, 205, 50));
+
+        // Set font dan warna
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 13);
+        registerBtn.setFont(buttonFont);
+
+        registerBtn.setForeground(Color.WHITE);
+
+        // Remove border focus
+        registerBtn.setFocusPainted(false);
+
+        // Add cursor pointer
+        registerBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // TextField styling
+        Font fieldFont = new Font("Segoe UI", Font.PLAIN, 13);
+        nameField.setFont(fieldFont);
+        emailField.setFont(fieldFont);
+        passField.setFont(fieldFont);
+        confirmField.setFont(fieldFont);
+
+        // Label styling
+        Font labelFont = new Font("Segoe UI", Font.PLAIN, 13);
+        labelNamaStudio2.setFont(labelFont);
+        labelHarga.setFont(labelFont);
+        labelDeskripsi2.setFont(labelFont);
+        labelStatus.setFont(labelFont);
+
+        // Add rounded border to text fields
+        nameField.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(139, 69, 19), 1),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        emailField.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(139, 69, 19), 1),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        passField.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(139, 69, 19), 1),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        confirmField.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(139, 69, 19), 1),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+    }
+
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                button.setBackground(hoverColor);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -111,10 +178,6 @@ public class register extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(198, 198, 198)
-                .addComponent(registerBtn)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(76, 76, 76)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -133,16 +196,20 @@ public class register extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(18, 18, 18)
-                                .addComponent(confirmField))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(18, 18, 18)
                                 .addComponent(nameField))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(18, 18, 18)
                                 .addComponent(passField))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(17, 17, 17)
-                                .addComponent(emailField)))
+                                .addComponent(emailField))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(registerBtn)
+                                        .addGap(0, 0, Short.MAX_VALUE))
+                                    .addComponent(confirmField))))
                         .addGap(109, 109, 109))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -168,7 +235,7 @@ public class register extends javax.swing.JFrame {
                     .addComponent(confirmField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(45, 45, 45)
                 .addComponent(registerBtn)
-                .addContainerGap(40, Short.MAX_VALUE))
+                .addContainerGap(67, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
