@@ -43,7 +43,7 @@ public class login extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         fieldPassword = new javax.swing.JPasswordField();
-        jButton1 = new javax.swing.JButton();
+        btnRegister = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -69,6 +69,11 @@ public class login extends javax.swing.JFrame {
                 fieldEmailActionPerformed(evt);
             }
         });
+        fieldEmail.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                fieldEmailKeyPressed(evt);
+            }
+        });
 
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("♫♩♪♬");
@@ -77,7 +82,18 @@ public class login extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("MUSIC STUDIO");
 
-        jButton1.setText("REGISTER");
+        fieldPassword.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                fieldPasswordKeyPressed(evt);
+            }
+        });
+
+        btnRegister.setText("REGISTER");
+        btnRegister.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegisterActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -104,7 +120,7 @@ public class login extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(186, 186, 186)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(104, Short.MAX_VALUE))
         );
@@ -126,7 +142,7 @@ public class login extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
                 .addComponent(btnLogin)
                 .addGap(18, 18, 18)
-                .addComponent(jButton1)
+                .addComponent(btnRegister)
                 .addGap(55, 55, 55))
         );
 
@@ -145,41 +161,62 @@ public class login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
-        String email = fieldEmail.getText().trim();
-        String password = new String(fieldPassword.getPassword()).trim();
-        
-        if(email.isEmpty() || password.isEmpty()){
-            JOptionPane.showMessageDialog(this, "Email and Password cannot be empty!");
-            return;
-        }
-        
-        User user = userDAO.Login(email, password);
-        
-        if(user != null){
-            SessionManager.getInstance().setCurrentUser(user);
-            
-            if(user.getRoleId() == 1){
-                JOptionPane.showMessageDialog(this, "Login Succesfull, Welcome Admin" + user.getName());
-                new adminDashboard().setVisible(true);
-            }
-            
-            if(user.getRoleId() == 2){
-                JOptionPane.showMessageDialog(this, "Login Succesfull, Welcome User " + user.getName());
-                new userDashboard().setVisible(true);
-            }
-            
-            this.dispose();
-        } else {
-            JOptionPane.showMessageDialog(this, "Email or Password wrong!", "Error", JOptionPane.ERROR_MESSAGE);
-        }
-        
-        
+        processLogin();
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void fieldEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldEmailActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_fieldEmailActionPerformed
 
+    private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
+        new register().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnRegisterActionPerformed
+
+    private void fieldEmailKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldEmailKeyPressed
+        if(evt.getKeyCode() == 0x0A){
+            fieldPassword.requestFocus();
+        }
+    }//GEN-LAST:event_fieldEmailKeyPressed
+
+    private void fieldPasswordKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldPasswordKeyPressed
+        if (evt.getKeyCode() == 0x0A) {
+            processLogin();
+        }
+    }//GEN-LAST:event_fieldPasswordKeyPressed
+    
+    private void processLogin(){
+        String email = fieldEmail.getText().trim();
+        String password = new String(fieldPassword.getPassword()).trim();
+
+        if (email.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Email and Password cannot be empty!");
+            fieldEmail.requestFocus();
+            return;
+        }
+
+        User user = userDAO.Login(email, password);
+
+        if (user != null) {
+            SessionManager.getInstance().setCurrentUser(user);
+
+            if (user.getRoleId() == 1) {
+                JOptionPane.showMessageDialog(this, "Login Succesfull, Welcome Admin" + user.getName());
+                new adminDashboard().setVisible(true);
+            }
+
+            if (user.getRoleId() == 2) {
+                JOptionPane.showMessageDialog(this, "Login Succesfull, Welcome User " + user.getName());
+                new userDashboard().setVisible(true);
+            }
+
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(this, "Email or Password wrong!", "Error", JOptionPane.ERROR_MESSAGE);
+            fieldEmail.requestFocus();
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -207,9 +244,9 @@ public class login extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogin;
+    private javax.swing.JButton btnRegister;
     private javax.swing.JTextField fieldEmail;
     private javax.swing.JPasswordField fieldPassword;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel2;

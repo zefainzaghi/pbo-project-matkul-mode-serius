@@ -16,41 +16,48 @@ import java.sql.SQLException;
  */
 public class UserDAO {
     
-    public User Login(String email, String password){
+    public User Login(String email, String password) {
         String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
+
         try {
             Connection conn = DatabaseConnection.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
 
             ps.setString(1, email);
-            ps.setString(2, password);
+            ps.setString(2, hashPassword(password));
 
             ResultSet rs = ps.executeQuery();
-            if(rs.next()){
+            if (rs.next()) {
                 return new User(
-                    rs.getInt("id"),
-                    rs.getString("name"),
-                    rs.getString("email"),
-                    rs.getString("password"),
-                    rs.getInt("role_id")
+                        rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getString("email"),
+                        rs.getString("password"),
+                        rs.getInt("role_id")
                 );
             }
 
-        } catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
         return null;
     }
+
     
-    public boolean register(String username, String password, String email) {
+    public boolean register(String name, String password, String email) {
+        if (usernameExists(name) || emailExists(email)) {
+            return false;
+        }
+
         String hashedPassword = hashPassword(password);
-        String query = "INSERT INTO users (username, password, email, best_score) VALUES (?, ?, ?, 0)";
+        String query = "INSERT INTO users (name, password, email, role_id) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            stmt.setString(1, username);
+            stmt.setString(1, name);
             stmt.setString(2, hashedPassword);
             stmt.setString(3, email);
+            stmt.setInt(4, 2); 
 
             int rowsAffected = stmt.executeUpdate();
             return rowsAffected > 0;
@@ -60,6 +67,7 @@ public class UserDAO {
             return false;
         }
     }
+
     
     private String hashPassword(String password) {
         try {
@@ -84,7 +92,7 @@ public class UserDAO {
     }
 
     public boolean usernameExists(String username) {
-        String query = "SELECT COUNT(*) FROM users WHERE username = ?";
+        String query = "SELECT COUNT(*) FROM users WHERE name = ?";
 
         try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(query)) {
 

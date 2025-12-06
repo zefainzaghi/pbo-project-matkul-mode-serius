@@ -12,6 +12,7 @@ import studiomusicapp.model.Booking;
 import studiomusicapp.model.Studio;
 import studiomusicapp.model.User;
 import studiomusicapp.util.SessionManager;
+import javax.swing.JOptionPane;
 /**
  *
  * @author ASUS
@@ -29,6 +30,15 @@ public class myBooking extends javax.swing.JFrame {
      */
     public myBooking() {
         initComponents();
+        btnCancel.setEnabled(false);
+        btnPay.setEnabled(false);
+
+        tableListBooking.getSelectionModel().addListSelectionListener(e -> {
+            boolean isSelected = tableListBooking.getSelectedRow() != -1;
+            btnCancel.setEnabled(isSelected);
+            btnPay.setEnabled(isSelected);
+        });
+        
         bookingDAO = new BookingDAO();
         studioDAO = new StudioDAO();
         dateFormat = new SimpleDateFormat("dd-MM-yyyy");
@@ -53,8 +63,10 @@ public class myBooking extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tableListBooking = new javax.swing.JTable();
         btnBack = new javax.swing.JButton();
+        btnCancel = new javax.swing.JButton();
+        btnPay = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -65,7 +77,7 @@ public class myBooking extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("MY BOOKING");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tableListBooking.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -84,12 +96,26 @@ public class myBooking extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tableListBooking);
 
         btnBack.setText("BACK");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBackActionPerformed(evt);
+            }
+        });
+
+        btnCancel.setText("CANCEL");
+        btnCancel.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCancelActionPerformed(evt);
+            }
+        });
+
+        btnPay.setText("PAY!");
+        btnPay.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPayActionPerformed(evt);
             }
         });
 
@@ -105,12 +131,15 @@ public class myBooking extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(153, 153, 153)
                         .addComponent(jLabel1)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addComponent(btnBack)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnPay)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnCancel)))
                 .addContainerGap())
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addComponent(btnBack)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -120,7 +149,10 @@ public class myBooking extends javax.swing.JFrame {
                 .addGap(23, 23, 23)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(btnBack)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnBack)
+                    .addComponent(btnCancel)
+                    .addComponent(btnPay))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
@@ -144,6 +176,60 @@ public class myBooking extends javax.swing.JFrame {
         new userDashboard().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
+        int selectedRow = tableListBooking.getSelectedRow();
+
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Select a row before deleting!", "Warning", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int bookingID = (int) tableModel.getValueAt(selectedRow, 0);
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to cancel this booking?",
+                "Cancel booking confirmation",
+                JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            if (bookingDAO.delete(bookingID)) {
+                JOptionPane.showMessageDialog(this, "Booking succesfully canceled!");
+                loadBookingData();
+            } else {
+                JOptionPane.showMessageDialog(this, "Failed to cancel booking!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }//GEN-LAST:event_btnCancelActionPerformed
+
+    private void btnPayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPayActionPerformed
+        int selectedRow = tableListBooking.getSelectedRow();
+
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Please select a row before proceeding with the payment!",
+                    "No Selection",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int bookingId = Integer.parseInt(tableListBooking.getValueAt(selectedRow, 0).toString());
+        String rawAmount = tableListBooking.getValueAt(selectedRow, 5).toString();
+        double totalAmount = parseRupiah(rawAmount);
+        String status = tableListBooking.getValueAt(selectedRow, 6).toString();
+
+        if (status.equalsIgnoreCase("Paid")) {
+            JOptionPane.showMessageDialog(this,
+                    "This booking has already been paid!",
+                    "Information",
+                    JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        paymentForm payForm = new paymentForm(bookingId, totalAmount);
+        payForm.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnPayActionPerformed
     
     private void setupTable() {
         String[] columns = {"ID", "Studio", "Date", "Start", "End", "Total", "Status"};
@@ -153,17 +239,37 @@ public class myBooking extends javax.swing.JFrame {
                 return false;
             }
         };
-        jTable1.setModel(tableModel);
+        tableListBooking.setModel(tableModel);
 
         // Set column width
-        jTable1.getColumnModel().getColumn(0).setPreferredWidth(80); 
-        jTable1.getColumnModel().getColumn(1).setPreferredWidth(120); 
-        jTable1.getColumnModel().getColumn(2).setPreferredWidth(100); 
-        jTable1.getColumnModel().getColumn(3).setPreferredWidth(80);  
-        jTable1.getColumnModel().getColumn(4).setPreferredWidth(80);  
-        jTable1.getColumnModel().getColumn(5).setPreferredWidth(80); 
-        jTable1.getColumnModel().getColumn(6).setPreferredWidth(80); 
+        tableListBooking.getColumnModel().getColumn(0).setPreferredWidth(80); 
+        tableListBooking.getColumnModel().getColumn(1).setPreferredWidth(120); 
+        tableListBooking.getColumnModel().getColumn(2).setPreferredWidth(100); 
+        tableListBooking.getColumnModel().getColumn(3).setPreferredWidth(80);  
+        tableListBooking.getColumnModel().getColumn(4).setPreferredWidth(80);  
+        tableListBooking.getColumnModel().getColumn(5).setPreferredWidth(80); 
+        tableListBooking.getColumnModel().getColumn(6).setPreferredWidth(80); 
     }
+    
+    public static double parseRupiah(String value) {
+        if (value == null || value.isEmpty()) {
+            return 0;
+        }
+
+        String clean = value.replace("Rp", "")
+                .replace(".", "")
+                .replace(",", "") 
+                .replace(" ", "")
+                .trim();
+
+        try {
+            return Double.parseDouble(clean);
+        } catch (NumberFormatException e) {
+            System.out.println("Error parsing rupiah: " + value);
+            return 0;
+        }
+    }
+
     
     private void loadBookingData() {
         tableModel.setRowCount(0);
@@ -224,9 +330,11 @@ public class myBooking extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnCancel;
+    private javax.swing.JButton btnPay;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tableListBooking;
     // End of variables declaration//GEN-END:variables
 }

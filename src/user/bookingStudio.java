@@ -380,24 +380,25 @@ public class bookingStudio extends javax.swing.JFrame {
             int endHour = endCal.get(Calendar.HOUR_OF_DAY);
             int endMinute = endCal.get(Calendar.MINUTE);
 
-            // Validasi jam operasional
+            // Validate opening hours
             if (startHour < OPENING_HOUR) {
                 startCal.set(Calendar.HOUR_OF_DAY, OPENING_HOUR);
                 startCal.set(Calendar.MINUTE, 0);
                 spinnerJamMulai.setValue(startCal.getTime());
                 JOptionPane.showMessageDialog(this,
-                        "Studio buka mulai jam " + OPENING_HOUR + ":00",
-                        "Info",
+                        "The studio opens at " + OPENING_HOUR + ":00.",
+                        "Information",
                         JOptionPane.INFORMATION_MESSAGE);
             }
 
+            // Validate closing hours
             if (endHour > CLOSING_HOUR || (endHour == CLOSING_HOUR && endMinute > 0)) {
                 endCal.set(Calendar.HOUR_OF_DAY, CLOSING_HOUR);
                 endCal.set(Calendar.MINUTE, 0);
                 spinnerJamSelesai.setValue(endCal.getTime());
                 JOptionPane.showMessageDialog(this,
-                        "Studio tutup jam " + CLOSING_HOUR + ":00",
-                        "Info",
+                        "The studio closes at " + CLOSING_HOUR + ":00.",
+                        "Information",
                         JOptionPane.INFORMATION_MESSAGE);
             }
 
@@ -405,6 +406,7 @@ public class bookingStudio extends javax.swing.JFrame {
             e.printStackTrace();
         }
     }
+
     
     private Date combineDateAndTime(Date datePart, Date timePart) {
         Calendar dateCal = Calendar.getInstance();
@@ -425,7 +427,7 @@ public class bookingStudio extends javax.swing.JFrame {
     private void calculateTotal() {
         try {
             if (selectedStudio == null) {
-                fieldTotal.setText("Select Studio"); // Lebih informatif
+                fieldTotal.setText("Select Studio"); 
                 return;
             }
 

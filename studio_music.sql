@@ -52,10 +52,20 @@ CREATE TABLE payments (
     method ENUM('cash', 'transfer', 'qris') NOT NULL,
     paid_amount DECIMAL(10,2) NOT NULL,
     paid_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    status ENUM('success', 'failed', 'refunded') DEFAULT 'success',
+    status ENUM('success', 'pending', 'refunded') DEFAULT 'success',
 
     FOREIGN KEY (booking_id) REFERENCES bookings(id)
         ON DELETE CASCADE
 );
 
 INSERT INTO roles (name) VALUES ('admin'), ('user');
+
+INSERT INTO users (name, email, password, role_id)
+VALUES (
+    'Admin Studio',
+    'admin@studio.com',
+    '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9',
+    1
+);
+
+
