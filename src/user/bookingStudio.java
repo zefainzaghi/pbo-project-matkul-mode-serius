@@ -5,9 +5,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package user;
-import javax.swing.JOptionPane;
-import javax.swing.JSpinner;
-import javax.swing.SpinnerDateModel;
+import javax.swing.*;
+import java.awt.*;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -46,7 +45,66 @@ public class bookingStudio extends javax.swing.JFrame {
         setTitle("Booking Studio - Studio Music");
 
         setupComponents();
-        loadUserAndStudioData();   
+        loadUserAndStudioData();
+        customizeComponents();
+    }
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(submitBtn, new Color(34, 139, 34), new Color(50, 205, 50));
+        styleButton(cancelBtn, new Color(70, 70, 70), new Color(100, 100, 100));
+
+        // Set font dan warna
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 12);
+        submitBtn.setFont(buttonFont);
+        cancelBtn.setFont(buttonFont);
+
+        submitBtn.setForeground(Color.WHITE);
+        cancelBtn.setForeground(Color.WHITE);
+
+        // Remove border focus
+        submitBtn.setFocusPainted(false);
+        cancelBtn.setFocusPainted(false);
+
+        // Add cursor pointer
+        submitBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        cancelBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // TextField styling
+        Font fieldFont = new Font("Segoe UI", Font.PLAIN, 12);
+        fieldNama.setFont(fieldFont);
+        fieldStudio.setFont(fieldFont);
+        fieldTotal.setFont(fieldFont);
+
+        // Label styling
+        Font labelFont = new Font("Segoe UI", Font.PLAIN, 13);
+        labelNama.setFont(labelFont);
+        labelPilih.setFont(labelFont);
+        jLabel2.setFont(labelFont);
+        labelJamMulai.setFont(labelFont);
+        labelJamSelesai.setFont(labelFont);
+        labelTotal.setFont(labelFont);
+
+        // Spinner styling
+        spinnerTanggal.setFont(fieldFont);
+        spinnerJamMulai.setFont(fieldFont);
+        spinnerJamSelesai.setFont(fieldFont);
+    }
+
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                button.setBackground(hoverColor);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
     }
     
     /**

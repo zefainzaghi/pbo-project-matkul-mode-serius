@@ -4,8 +4,14 @@
  */
 package admin;
 
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
 import java.util.ArrayList;
+import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import studiomusicapp.dao.*;
 import studiomusicapp.model.*;
@@ -40,8 +46,69 @@ public class bookingManagement extends javax.swing.JFrame {
         
         setupTable();
         loadBook();
+        customizeComponents();
+    }
+    
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(btnCancel, new Color(178, 34, 34), new Color(220, 20, 60));
+        styleButton(btnBack, new Color(70, 70, 70), new Color(100, 100, 100));
+
+        // Set font dan warna
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 12);
+        btnCancel.setFont(buttonFont);
+        btnBack.setFont(buttonFont);
+
+        // Set foreground color
+        btnCancel.setForeground(Color.WHITE);
+        btnBack.setForeground(Color.WHITE);
+
+        // Remove border focus
+        btnCancel.setFocusPainted(false);
+        btnBack.setFocusPainted(false);
+
+        // Add cursor pointer
+        btnCancel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // Table styling
+        tableBooks.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        tableBooks.setRowHeight(25);
+        tableBooks.setSelectionBackground(new Color(139, 69, 19));
+        tableBooks.setSelectionForeground(Color.WHITE);
+        tableBooks.setGridColor(new Color(200, 200, 200));
+
+        // Header styling
+        tableBooks.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
+        tableBooks.getTableHeader().setBackground(new Color(90, 45, 15));
+        tableBooks.getTableHeader().setForeground(Color.WHITE);
+        tableBooks.getTableHeader().setReorderingAllowed(false);
+
+        // Center align columns
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        tableBooks.getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
+        tableBooks.getColumnModel().getColumn(4).setCellRenderer(centerRenderer);
     }
 
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                if (button.isEnabled()) {
+                    button.setBackground(hoverColor);
+                }
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -55,7 +122,7 @@ public class bookingManagement extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tableBooks = new javax.swing.JTable();
-        backBtn = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
         btnCancel = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -83,10 +150,10 @@ public class bookingManagement extends javax.swing.JFrame {
             tableBooks.getColumnModel().getColumn(6).setResizable(false);
         }
 
-        backBtn.setText("BACK");
-        backBtn.addActionListener(new java.awt.event.ActionListener() {
+        btnBack.setText("BACK");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                backBtnActionPerformed(evt);
+                btnBackActionPerformed(evt);
             }
         });
 
@@ -105,7 +172,7 @@ public class bookingManagement extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(29, 29, 29)
-                        .addComponent(backBtn)
+                        .addComponent(btnBack)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnCancel))
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -126,7 +193,7 @@ public class bookingManagement extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(backBtn)
+                    .addComponent(btnBack)
                     .addComponent(btnCancel))
                 .addGap(21, 21, 21))
         );
@@ -197,10 +264,10 @@ public class bookingManagement extends javax.swing.JFrame {
        loadBook();
    }
     
-    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         new adminDashboard().setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_backBtnActionPerformed
+    }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
         int selectedRow = tableBooks.getSelectedRow();
@@ -253,7 +320,7 @@ public class bookingManagement extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton backBtn;
+    private javax.swing.JButton btnBack;
     private javax.swing.JButton btnCancel;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;

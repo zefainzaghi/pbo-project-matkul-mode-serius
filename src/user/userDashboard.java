@@ -4,6 +4,10 @@
  */
 package user;
 import gui.login;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import javax.swing.JButton;
 import studiomusicapp.model.User;
 import studiomusicapp.util.SessionManager;
 import javax.swing.JOptionPane;
@@ -27,9 +31,54 @@ public class userDashboard extends javax.swing.JFrame {
         if (currentUser != null) {
             lblWelcome.setText("Welcome, " + currentUser.getName() + "!");
         }
-
+        
+        customizeComponents();
     }
 
+    private void customizeComponents() {
+        // Styling untuk buttons
+        styleButton(btnList, new Color(139, 69, 19), new Color(160, 82, 45));
+        styleButton(btnMyBook, new Color(139, 69, 19), new Color(160, 82, 45));
+        styleButton(btnLogout, new Color(178, 34, 34), new Color(220, 20, 60));
+
+        // Set font dan warna untuk buttons
+        Font buttonFont = new Font("Segoe UI", Font.BOLD, 16);
+        btnList.setFont(buttonFont);
+        btnMyBook.setFont(buttonFont);
+        btnLogout.setFont(buttonFont);
+
+        // Set foreground color putih untuk semua button
+        btnList.setForeground(Color.WHITE);
+        btnMyBook.setForeground(Color.WHITE);
+        btnLogout.setForeground(Color.WHITE);
+
+        // Remove border focus
+        btnList.setFocusPainted(false);
+        btnMyBook.setFocusPainted(false);
+        btnLogout.setFocusPainted(false);
+
+        // Add cursor pointer
+        btnList.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnMyBook.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnLogout.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    }
+
+    private void styleButton(JButton button, Color bgColor, Color hoverColor) {
+        button.setBackground(bgColor);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        // Add hover effect
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                button.setBackground(hoverColor);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                button.setBackground(bgColor);
+            }
+        });
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
