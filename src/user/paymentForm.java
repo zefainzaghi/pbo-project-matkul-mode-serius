@@ -34,6 +34,7 @@ public class paymentForm extends javax.swing.JFrame {
         setTitle("Payment - Studio Music");
         
         setupPaymentForm();
+        loadPaymentData(bookingId, totalAmount);
     }
     
     public paymentForm() {
@@ -46,15 +47,16 @@ public class paymentForm extends javax.swing.JFrame {
         comboBoxMetode.addItem("Cash");
         comboBoxMetode.addItem("Transfer");
         comboBoxMetode.addItem("Qris");
-
-        // Set booking ID (read-only)
-        fieldBook.setText(String.valueOf(bookingId));
-        fieldBook.setEditable(false);
-
-        // Set total amount (read-only)
-        fieldTotalBiaya.setText("Rp " + String.format("%,.0f", totalAmount));
-        fieldTotalBiaya.setEditable(false);
     }
+    
+    private void loadPaymentData(int bookingId, double totalAmount) {
+        this.bookingId = bookingId;
+        this.totalAmount = totalAmount;
+
+        fieldBook.setText(String.valueOf(bookingId));
+        fieldTotalBiaya.setText("Rp " + String.format("%,.0f", totalAmount));
+    }
+
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -237,7 +239,7 @@ public class paymentForm extends javax.swing.JFrame {
                             JOptionPane.INFORMATION_MESSAGE);
 
                     // Redirect to user dashboard
-                    new userDashboard().setVisible(true);
+                    new myBooking().setVisible(true);
                     this.dispose();
                 } else {
                     JOptionPane.showMessageDialog(this,

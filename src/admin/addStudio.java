@@ -78,6 +78,12 @@ public class addStudio extends javax.swing.JFrame {
         labelNamaStudio.setForeground(new java.awt.Color(255, 255, 255));
         labelNamaStudio.setText("Nama Studio    :");
 
+        fieldNamaStudio.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                fieldNamaStudioKeyPressed(evt);
+            }
+        });
+
         labelNamaHarga1.setForeground(new java.awt.Color(255, 255, 255));
         labelNamaHarga1.setText("Harga                :");
 
@@ -86,6 +92,12 @@ public class addStudio extends javax.swing.JFrame {
 
         labelStatus1.setForeground(new java.awt.Color(255, 255, 255));
         labelStatus1.setText("Status               :");
+
+        fieldHarga.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                fieldHargaKeyPressed(evt);
+            }
+        });
 
         comboBoxStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Available", "Unavailable" }));
 
@@ -108,6 +120,11 @@ public class addStudio extends javax.swing.JFrame {
 
         fieldDeskripsi.setColumns(20);
         fieldDeskripsi.setRows(5);
+        fieldDeskripsi.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                fieldDeskripsiKeyPressed(evt);
+            }
+        });
         jScrollPane1.setViewportView(fieldDeskripsi);
 
         backCancel.setText("BACK");
@@ -204,45 +221,7 @@ public class addStudio extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
-        String name = fieldNamaStudio.getText().trim();
-        String priceStr = fieldHarga.getText().trim();
-        String description = fieldDeskripsi.getText().trim();
-        String status = (String) comboBoxStatus.getSelectedItem();
-
-        // Validation
-        if (name.isEmpty() || priceStr.isEmpty() || description.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Semua field harus diisi!", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        // Validate price is number
-        double price;
-        try {
-            price = Double.parseDouble(priceStr);
-            if (price <= 0) {
-                JOptionPane.showMessageDialog(this, "Harga harus lebih dari 0!", "Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Harga harus berupa angka!", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        // Create Studio object
-        Studio studio = new Studio();
-        studio.setName(name);
-        studio.setPricePerHour(price);
-        studio.setDescription(description);
-        studio.setStatus(status);
-
-        // Save to database
-        if (studioDAO.insert(studio)) {
-            JOptionPane.showMessageDialog(this, "Studio berhasil ditambahkan!");
-            parentFrame.refreshTable(); 
-            this.dispose();
-        } else {
-            JOptionPane.showMessageDialog(this, "Gagal menambahkan studio!", "Error", JOptionPane.ERROR_MESSAGE);
-        }
+        addStudio();
     }//GEN-LAST:event_btnSaveActionPerformed
 
     private void clearCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearCancelActionPerformed
@@ -250,10 +229,79 @@ public class addStudio extends javax.swing.JFrame {
     }//GEN-LAST:event_clearCancelActionPerformed
 
     private void backCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backCancelActionPerformed
-        new studioManagement().setVisible(true);
+        parentFrame.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backCancelActionPerformed
 
+    private void fieldNamaStudioKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldNamaStudioKeyPressed
+        if (evt.getKeyCode() == 0x0A) {
+            fieldHarga.requestFocus();
+        }
+    }//GEN-LAST:event_fieldNamaStudioKeyPressed
+
+    private void fieldHargaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldHargaKeyPressed
+        if (evt.getKeyCode() == 0x0A) {
+            fieldDeskripsi.requestFocus();
+        }
+    }//GEN-LAST:event_fieldHargaKeyPressed
+
+    private void fieldDeskripsiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldDeskripsiKeyPressed
+        if (evt.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER) {
+            addStudio();
+        }
+    }//GEN-LAST:event_fieldDeskripsiKeyPressed
+
+    private void addStudio(){
+        String name = fieldNamaStudio.getText().trim();
+        String priceStr = fieldHarga.getText().trim();
+        String description = fieldDeskripsi.getText().trim();
+        String status = (String) comboBoxStatus.getSelectedItem();
+
+        if (name.isEmpty() || priceStr.isEmpty() || description.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "All fields must be filled!",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        double price;
+        try {
+            price = Double.parseDouble(priceStr);
+            if (price <= 0) {
+                JOptionPane.showMessageDialog(this,
+                        "The price must be greater than 0!",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "The price must be a valid number!",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        Studio studio = new Studio();
+        studio.setName(name);
+        studio.setPricePerHour(price);
+        studio.setDescription(description);
+        studio.setStatus(status);
+
+        if (studioDAO.insert(studio)) {
+            JOptionPane.showMessageDialog(this,
+                    "Studio has been successfully added!");
+            parentFrame.refreshTable();
+            parentFrame.setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Failed to add studio!",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
     private void clearFields() {
         fieldNamaStudio.setText("");
         fieldHarga.setText("");

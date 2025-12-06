@@ -134,8 +134,8 @@ public class adminDashboard extends javax.swing.JFrame {
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
         int confirm = JOptionPane.showConfirmDialog(this,
-                "Apakah Anda yakin ingin logout?",
-                "Konfirmasi Logout",
+                "Are you sure you want to log out?",
+                "Log Out Confirmation",
                 JOptionPane.YES_NO_OPTION);
 
         if (confirm == JOptionPane.YES_OPTION) {

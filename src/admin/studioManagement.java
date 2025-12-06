@@ -25,6 +25,16 @@ public class studioManagement extends javax.swing.JFrame {
      */
     public studioManagement() {
         initComponents();
+        
+        btnEditStudio.setEnabled(false);
+        btnDeleteStudio.setEnabled(false);
+        
+        tableStudios.getSelectionModel().addListSelectionListener(e -> {
+            boolean isSelected = tableStudios.getSelectedRow() != -1;
+            btnAddStudio.setEnabled(!isSelected);
+            btnEditStudio.setEnabled(isSelected);
+            btnDeleteStudio.setEnabled(isSelected);
+        });
         studioDAO = new StudioDAO();
         setLocationRelativeTo(null);
         setTitle("Studio Management - Studio Music");
@@ -168,7 +178,7 @@ public class studioManagement extends javax.swing.JFrame {
         // Set column width
         tableStudios.getColumnModel().getColumn(0).setPreferredWidth(30);  // ID
         tableStudios.getColumnModel().getColumn(1).setPreferredWidth(80); // Nama
-        tableStudios.getColumnModel().getColumn(2).setPreferredWidth(50);  // Harga
+        tableStudios.getColumnModel().getColumn(2).setPreferredWidth(100);  // Harga
         tableStudios.getColumnModel().getColumn(3).setPreferredWidth(200); // Deskripsi
         tableStudios.getColumnModel().getColumn(4).setPreferredWidth(40);  // Status
     }
@@ -195,6 +205,7 @@ public class studioManagement extends javax.swing.JFrame {
     private void btnAddStudioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddStudioActionPerformed
         addStudio addForm = new addStudio(this);
         addForm.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnAddStudioActionPerformed
 
     private void btnEditStudioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditStudioActionPerformed
@@ -211,6 +222,7 @@ public class studioManagement extends javax.swing.JFrame {
         if (studio != null) {
             editStudio editForm = new editStudio(this, studio);
             editForm.setVisible(true);
+            this.dispose();
         }
     }//GEN-LAST:event_btnEditStudioActionPerformed
 

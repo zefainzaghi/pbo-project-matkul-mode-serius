@@ -53,7 +53,7 @@ public class editStudio extends javax.swing.JFrame {
         labelStatus = new javax.swing.JLabel();
         comboBoxStatus = new javax.swing.JComboBox<>();
         clearBtn = new javax.swing.JButton();
-        btnSave1 = new javax.swing.JButton();
+        btnSave = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         fieldDeskripsi = new javax.swing.JTextArea();
         backBtn = new javax.swing.JButton();
@@ -73,6 +73,18 @@ public class editStudio extends javax.swing.JFrame {
 
         labelNamaStudio2.setForeground(new java.awt.Color(255, 255, 255));
         labelNamaStudio2.setText("Nama Studio    :");
+
+        fieldNamaStudio.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                fieldNamaStudioKeyPressed(evt);
+            }
+        });
+
+        fieldHarga.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                fieldHargaKeyPressed(evt);
+            }
+        });
 
         labelHarga.setForeground(new java.awt.Color(255, 255, 255));
         labelHarga.setText("Harga                :");
@@ -95,15 +107,20 @@ public class editStudio extends javax.swing.JFrame {
             }
         });
 
-        btnSave1.setText("SAVE");
-        btnSave1.addActionListener(new java.awt.event.ActionListener() {
+        btnSave.setText("SAVE");
+        btnSave.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnSave1ActionPerformed(evt);
+                btnSaveActionPerformed(evt);
             }
         });
 
         fieldDeskripsi.setColumns(20);
         fieldDeskripsi.setRows(5);
+        fieldDeskripsi.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                fieldDeskripsiKeyPressed(evt);
+            }
+        });
         jScrollPane1.setViewportView(fieldDeskripsi);
 
         backBtn.setText("BACK");
@@ -134,7 +151,7 @@ public class editStudio extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                 .addComponent(clearBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(btnSave1, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(btnSave, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(backBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -181,7 +198,7 @@ public class editStudio extends javax.swing.JFrame {
                             .addComponent(labelDeskripsi2)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(btnSave1)
+                                .addComponent(btnSave)
                                 .addGap(12, 12, 12)
                                 .addComponent(clearBtn)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -209,55 +226,87 @@ public class editStudio extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnSave1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSave1ActionPerformed
-        String name = fieldNamaStudio.getText().trim();
-        String priceStr = fieldHarga.getText().trim();
-        String description = fieldDeskripsi.getText().trim();
-        String status = (String) comboBoxStatus.getSelectedItem();
-
-        // Validation
-        if (name.isEmpty() || priceStr.isEmpty() || description.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Semua field harus diisi!", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        // Validate price is number
-        double price;
-        try {
-            price = Double.parseDouble(priceStr);
-            if (price <= 0) {
-                JOptionPane.showMessageDialog(this, "Harga harus lebih dari 0!", "Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Harga harus berupa angka!", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        // Update Studio object
-        currentStudio.setName(name);
-        currentStudio.setPricePerHour(price);
-        currentStudio.setDescription(description);
-        currentStudio.setStatus(status);
-
-        // Update to database
-        if (studioDAO.update(currentStudio)) {
-            JOptionPane.showMessageDialog(this, "Studio berhasil diupdate!");
-            parentFrame.refreshTable(); 
-            this.dispose();
-        } else {
-            JOptionPane.showMessageDialog(this, "Gagal mengupdate studio!", "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_btnSave1ActionPerformed
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        editStudio();
+    }//GEN-LAST:event_btnSaveActionPerformed
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
-        new studioManagement().setVisible(true);
+        parentFrame.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backBtnActionPerformed
 
     private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
         clearFields();
     }//GEN-LAST:event_clearBtnActionPerformed
+
+    private void fieldNamaStudioKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldNamaStudioKeyPressed
+        if (evt.getKeyCode() == 0x0A) {
+            fieldHarga.requestFocus();
+        }
+    }//GEN-LAST:event_fieldNamaStudioKeyPressed
+
+    private void fieldHargaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldHargaKeyPressed
+        if (evt.getKeyCode() == 0x0A) {
+            fieldDeskripsi.requestFocus();
+        }
+    }//GEN-LAST:event_fieldHargaKeyPressed
+
+    private void fieldDeskripsiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldDeskripsiKeyPressed
+        if (evt.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER) {
+            editStudio();
+        }
+    }//GEN-LAST:event_fieldDeskripsiKeyPressed
+    
+    private void editStudio(){
+        String name = fieldNamaStudio.getText().trim();
+        String priceStr = fieldHarga.getText().trim();
+        String description = fieldDeskripsi.getText().trim();
+        String status = (String) comboBoxStatus.getSelectedItem();
+
+        if (name.isEmpty() || priceStr.isEmpty() || description.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "All fields must be filled!",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        double price;
+        try {
+            price = Double.parseDouble(priceStr);
+            if (price <= 0) {
+                JOptionPane.showMessageDialog(this,
+                        "The price must be greater than 0!",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "The price must be a valid number!",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        currentStudio.setName(name);
+        currentStudio.setPricePerHour(price);
+        currentStudio.setDescription(description);
+        currentStudio.setStatus(status);
+
+        if (studioDAO.update(currentStudio)) {
+            JOptionPane.showMessageDialog(this,
+                    "Studio has been successfully updated!");
+            parentFrame.refreshTable();
+            parentFrame.setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Failed to update studio!",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
     
     private void clearFields() {
         fieldNamaStudio.setText("");
@@ -299,7 +348,7 @@ public class editStudio extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton backBtn;
-    private javax.swing.JButton btnSave1;
+    private javax.swing.JButton btnSave;
     private javax.swing.JButton clearBtn;
     private javax.swing.JComboBox<String> comboBoxStatus;
     private javax.swing.JTextArea fieldDeskripsi;

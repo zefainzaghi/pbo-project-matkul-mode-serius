@@ -4,6 +4,10 @@
  */
 package gui;
 
+import javax.swing.JOptionPane;
+import studiomusicapp.dao.UserDAO;
+import studiomusicapp.model.User;
+import studiomusicapp.util.SessionManager;
 /**
  *
  * @author katri
@@ -11,14 +15,25 @@ package gui;
 public class register extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(register.class.getName());
-
+    private UserDAO userDAO;
     /**
      * Creates new form register
      */
     public register() {
         initComponents();
+        userDAO = new UserDAO();
+        setupUI();
     }
 
+    private void setupUI() {
+        setTitle("Studio Music - Register");
+        setLocationRelativeTo(null);
+        setResizable(false);
+
+        passField.setEchoChar('•');
+        confirmField.setEchoChar('•');
+    }    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -37,8 +52,8 @@ public class register extends javax.swing.JFrame {
         labelDeskripsi2 = new javax.swing.JLabel();
         labelStatus = new javax.swing.JLabel();
         registerBtn = new javax.swing.JButton();
-        passField = new javax.swing.JTextField();
-        confirmField = new javax.swing.JTextField();
+        passField = new javax.swing.JPasswordField();
+        confirmField = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -51,6 +66,18 @@ public class register extends javax.swing.JFrame {
 
         labelNamaStudio2.setForeground(new java.awt.Color(255, 255, 255));
         labelNamaStudio2.setText("Name                      :");
+
+        nameField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                nameFieldKeyPressed(evt);
+            }
+        });
+
+        emailField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                emailFieldKeyPressed(evt);
+            }
+        });
 
         labelHarga.setForeground(new java.awt.Color(255, 255, 255));
         labelHarga.setText("Email                       :");
@@ -68,6 +95,18 @@ public class register extends javax.swing.JFrame {
             }
         });
 
+        passField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                passFieldKeyPressed(evt);
+            }
+        });
+
+        confirmField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                confirmFieldKeyPressed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -77,7 +116,7 @@ public class register extends javax.swing.JFrame {
                 .addComponent(registerBtn)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(76, Short.MAX_VALUE)
+                .addGap(76, 76, 76)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel1)
@@ -91,18 +130,19 @@ public class register extends javax.swing.JFrame {
                                     .addComponent(labelHarga)
                                     .addComponent(labelStatus)
                                     .addComponent(labelDeskripsi2))))
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(confirmField))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(18, 18, 18)
                                 .addComponent(nameField))
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(17, 17, 17)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(passField, javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(emailField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(18, 18, 18)
-                                .addComponent(confirmField, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(passField))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(17, 17, 17)
+                                .addComponent(emailField)))
                         .addGap(109, 109, 109))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -150,12 +190,110 @@ public class register extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
-        String name = nameField.getText();
-        String email = emailField.getText();
-        String password = passField.getText();
-        String confirm = confirmField.getText();
+        processRegister();
     }//GEN-LAST:event_registerBtnActionPerformed
 
+    private void nameFieldKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_nameFieldKeyPressed
+        if (evt.getKeyCode() == 0x0A) {
+            emailField.requestFocus();
+        }
+    }//GEN-LAST:event_nameFieldKeyPressed
+
+    private void emailFieldKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_emailFieldKeyPressed
+        if (evt.getKeyCode() == 0x0A) {
+            passField.requestFocus();
+        }
+    }//GEN-LAST:event_emailFieldKeyPressed
+
+    private void passFieldKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_passFieldKeyPressed
+        if (evt.getKeyCode() == 0x0A) {
+            confirmField.requestFocus();
+        }
+    }//GEN-LAST:event_passFieldKeyPressed
+
+    private void confirmFieldKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_confirmFieldKeyPressed
+        if (evt.getKeyCode() == 0x0A) {
+            processRegister();
+        }
+    }//GEN-LAST:event_confirmFieldKeyPressed
+
+    private void processRegister(){
+        String name = nameField.getText();
+        String email = emailField.getText();
+        String password = new String(passField.getPassword());
+        String confirmPassword = new String(confirmField.getPassword());
+
+        // Validasi input kosong
+        if (name.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Please fill in all fields!",
+                    "Warning",
+                    JOptionPane.WARNING_MESSAGE);
+            nameField.requestFocus();
+            return;
+        }
+
+        // Validasi username minimal 3 karakter
+        if (name.length() < 3) {
+            JOptionPane.showMessageDialog(this,
+                    "Username must be at least 3 characters!",
+                    "Warning",
+                    JOptionPane.WARNING_MESSAGE);
+            nameField.requestFocus();
+            return;
+        }
+
+        // Validasi email format
+        if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            JOptionPane.showMessageDialog(this,
+                    "Invalid email format!",
+                    "Warning",
+                    JOptionPane.WARNING_MESSAGE);
+            emailField.requestFocus();
+            return;
+        }
+
+        // Validasi password minimal 6 karakter
+        if (password.length() < 6) {
+            JOptionPane.showMessageDialog(this,
+                    "Password must be at least 6 characters!",
+                    "Warning",
+                    JOptionPane.WARNING_MESSAGE);
+            passField.requestFocus();
+            return;
+        }
+
+        // Validasi password match
+        if (!password.equals(confirmPassword)) {
+            JOptionPane.showMessageDialog(this,
+                    "Passwords do not match!",
+                    "Warning",
+                    JOptionPane.WARNING_MESSAGE);
+            confirmField.setText("");
+            confirmField.requestFocus();
+            return;
+        }
+
+        // Register user
+        boolean success = userDAO.register(name, password, email);
+
+        if (success) {
+            JOptionPane.showMessageDialog(this,
+                    "Registration successful! Please login.",
+                    "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
+
+            new login().setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Username or email already exists!",
+                    "Registration Failed",
+                    JOptionPane.ERROR_MESSAGE);
+            nameField.requestFocus();
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -182,7 +320,7 @@ public class register extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTextField confirmField;
+    private javax.swing.JPasswordField confirmField;
     private javax.swing.JTextField emailField;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
@@ -191,7 +329,7 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JLabel labelNamaStudio2;
     private javax.swing.JLabel labelStatus;
     private javax.swing.JTextField nameField;
-    private javax.swing.JTextField passField;
+    private javax.swing.JPasswordField passField;
     private javax.swing.JButton registerBtn;
     // End of variables declaration//GEN-END:variables
 }
