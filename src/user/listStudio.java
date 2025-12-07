@@ -25,6 +25,13 @@ public class listStudio extends javax.swing.JFrame {
      */
     public listStudio() {
         initComponents();
+        
+        btnBooking.setEnabled(false);
+        
+        tableStudios.getSelectionModel().addListSelectionListener(e -> {
+            boolean isSelected = tableStudios.getSelectedRow() != -1;
+            btnBooking.setEnabled(isSelected);
+        });
         studioDAO = new StudioDAO();
         setLocationRelativeTo(null);
         setTitle("List Studio - Studio Music");
@@ -56,22 +63,22 @@ public class listStudio extends javax.swing.JFrame {
         btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         // Table styling
-        jTable1.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        jTable1.setRowHeight(25);
-        jTable1.setSelectionBackground(new Color(139, 69, 19));
-        jTable1.setSelectionForeground(Color.WHITE);
-        jTable1.setGridColor(new Color(200, 200, 200));
+        tableStudios.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        tableStudios.setRowHeight(25);
+        tableStudios.setSelectionBackground(new Color(139, 69, 19));
+        tableStudios.setSelectionForeground(Color.WHITE);
+        tableStudios.setGridColor(new Color(200, 200, 200));
 
         // Header styling
-        jTable1.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
-        jTable1.getTableHeader().setBackground(new Color(90, 45, 15));
-        jTable1.getTableHeader().setForeground(Color.WHITE);
-        jTable1.getTableHeader().setReorderingAllowed(false);
+        tableStudios.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
+        tableStudios.getTableHeader().setBackground(new Color(90, 45, 15));
+        tableStudios.getTableHeader().setForeground(Color.WHITE);
+        tableStudios.getTableHeader().setReorderingAllowed(false);
 
         // Center align status column
         DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
         centerRenderer.setHorizontalAlignment(JLabel.CENTER);
-        jTable1.getColumnModel().getColumn(2).setCellRenderer(centerRenderer);
+        tableStudios.getColumnModel().getColumn(2).setCellRenderer(centerRenderer);
     }
 
     private void styleButton(JButton button, Color bgColor, Color hoverColor) {
@@ -102,7 +109,7 @@ public class listStudio extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tableStudios = new javax.swing.JTable();
         btnBack = new javax.swing.JButton();
         btnBooking = new javax.swing.JButton();
 
@@ -115,7 +122,7 @@ public class listStudio extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("LIST STUDIO");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tableStudios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -126,7 +133,7 @@ public class listStudio extends javax.swing.JFrame {
                 "Studio", "Harga/Jam", "Status", "Deskripsi"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tableStudios);
 
         btnBack.setText("BACK");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -194,7 +201,7 @@ public class listStudio extends javax.swing.JFrame {
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnBookingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBookingActionPerformed
-        int selectedRow = jTable1.getSelectedRow();
+        int selectedRow = tableStudios.getSelectedRow();
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this,
                     "Select a studio before booking!",
@@ -217,12 +224,12 @@ public class listStudio extends javax.swing.JFrame {
                 return false;
             }
         };
-        jTable1.setModel(tableModel);
+        tableStudios.setModel(tableModel);
 
-        jTable1.getColumnModel().getColumn(0).setPreferredWidth(80);
-        jTable1.getColumnModel().getColumn(1).setPreferredWidth(70);
-        jTable1.getColumnModel().getColumn(2).setPreferredWidth(50);
-        jTable1.getColumnModel().getColumn(3).setPreferredWidth(220);
+        tableStudios.getColumnModel().getColumn(0).setPreferredWidth(80);
+        tableStudios.getColumnModel().getColumn(1).setPreferredWidth(70);
+        tableStudios.getColumnModel().getColumn(2).setPreferredWidth(50);
+        tableStudios.getColumnModel().getColumn(3).setPreferredWidth(220);
     }
     
     private void loadTableData() {
@@ -269,6 +276,6 @@ public class listStudio extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tableStudios;
     // End of variables declaration//GEN-END:variables
 }
